@@ -178,16 +178,413 @@ document.querySelector('#accountForm').addEventListener('submit',async event=>{e
 document.querySelector('#profileForm').addEventListener('submit',async event=>{event.preventDefault();const t=accountCopy[lang]||accountCopy.en,button=document.querySelector('#profileSave');button.disabled=true;profileStatus.textContent='';try{await accountProfileRequest(customerSession,'POST',{id:customerSession.user.id,full_name:document.querySelector('#profileName').value.trim(),phone:document.querySelector('#profilePhone').value.trim()});profileStatus.textContent=t.saved}catch(error){profileStatus.textContent=error.message||t.error}finally{button.disabled=false}});
 document.querySelector('#accountSignOut').addEventListener('click',async()=>{if(customerSession)try{await accountRequest('logout',{token:customerSession.access_token})}catch{}clearCustomerSession();document.querySelector('#accountSignedOut').hidden=false;document.querySelector('#accountProfile').hidden=true;setAccountMode('signin')});
 updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateAccountLabels()}).catch(()=>clearCustomerSession());
+</script><script>
+(function () {
+  const cartStorageKey = 'agrijunction-pickup-cart-v1';
+  const labels = {
+    en: {
+      cart: 'Pickup cart', openCart: 'Open pickup cart', close: 'Close cart',
+      intro: 'Review your items and request pickup at Agrijunction.',
+      empty: 'Your pickup cart is empty.', total: 'Estimated total',
+      pickupOnly: 'Pickup from Agrijunction · Pay at the store',
+      continue: 'Continue to pickup details', name: 'Name for pickup',
+      phone: 'Phone number', note: 'Note for the shop (optional)',
+      place: 'Place pickup request', placing: 'Sending request…',
+      login: 'Please sign in before placing a pickup request.',
+      success: 'Request submitted. The shop will confirm availability.',
+      orders: 'My pickup orders', noOrders: 'No pickup orders yet.',
+      order: 'Order', status: 'Status', pending: 'Waiting for shop confirmation',
+      accepted: 'Accepted by the shop', ready: 'Ready for pickup',
+      collected: 'Collected', cancelled: 'Cancelled', shopOrders: 'Shop orders',
+      shopIntro: 'Review requests and update their pickup status.',
+      saveStatus: 'Save status', orderFailed: 'Could not submit the order. Please try again.',
+      loadFailed: 'Could not load orders. Check the pickup setup and try again.',
+      pickupButton: 'Add to pickup', pickupAdded: 'Added'
+    },
+    hi: {
+      cart: 'पिकअप कार्ट', openCart: 'पिकअप कार्ट खोलें', close: 'कार्ट बंद करें',
+      intro: 'सामान देखें और Agrijunction से पिकअप का अनुरोध करें।',
+      empty: 'आपका पिकअप कार्ट खाली है।', total: 'अनुमानित कुल कीमत',
+      pickupOnly: 'Agrijunction से पिकअप · भुगतान दुकान पर',
+      continue: 'पिकअप विवरण भरें', name: 'पिकअप के लिए नाम',
+      phone: 'फ़ोन नंबर', note: 'दुकान के लिए नोट (ज़रूरी नहीं)',
+      place: 'पिकअप अनुरोध भेजें', placing: 'अनुरोध भेजा जा रहा है…',
+      login: 'पिकअप अनुरोध भेजने से पहले साइन इन करें।',
+      success: 'अनुरोध भेज दिया गया। दुकान उपलब्धता की पुष्टि करेगी।',
+      orders: 'मेरे पिकअप ऑर्डर', noOrders: 'अभी कोई पिकअप ऑर्डर नहीं है।',
+      order: 'ऑर्डर', status: 'स्थिति', pending: 'दुकान की पुष्टि का इंतज़ार',
+      accepted: 'दुकान ने स्वीकार किया', ready: 'पिकअप के लिए तैयार',
+      collected: 'ले लिया गया', cancelled: 'रद्द', shopOrders: 'दुकान के ऑर्डर',
+      shopIntro: 'अनुरोध देखें और पिकअप की स्थिति बदलें।',
+      saveStatus: 'स्थिति सहेजें', orderFailed: 'ऑर्डर नहीं भेजा गया। फिर कोशिश करें।',
+      loadFailed: 'ऑर्डर नहीं खुले। पिकअप सेटअप जाँचकर फिर कोशिश करें।',
+      pickupButton: 'पिकअप कार्ट में जोड़ें', pickupAdded: 'जोड़ा गया'
+    }
+  };
+
+  function text(key) {
+    return (labels[lang] || labels.en)[key];
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+    });
+  }
+
+  let cart = {};
+  try {
+    const savedCart = JSON.parse(localStorage.getItem(cartStorageKey) || '{}');
+    if (savedCart && typeof savedCart === 'object' && !Array.isArray(savedCart)) cart = savedCart;
+  } catch (_) {
+    cart = {};
+  }
+
+  function productId(product) {
+    return product.interestId || product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function cartLines() {
+    return Object.keys(cart).map(function (id) {
+      const product = products.find(function (item) { return productId(item) === id; });
+      const quantity = Number(cart[id]);
+      if (!product || product.qty < 1 || !Number.isInteger(quantity) || quantity < 1) return null;
+      return { product: product, id: id, quantity: Math.min(quantity, product.qty) };
+    }).filter(Boolean);
+  }
+
+  function saveCart() {
+    cart = Object.fromEntries(cartLines().map(function (line) {
+      return [line.id, line.quantity];
+    }));
+    try { localStorage.setItem(cartStorageKey, JSON.stringify(cart)); } catch (_) {}
+    updateCartBadge();
+    renderCart();
+  }
+
+  const style = document.createElement('style');
+  style.textContent = [
+    '.cart-toggle{height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border:1px solid #dfe8da;border-radius:11px;background:rgba(255,255,255,.6);color:var(--ink);font:inherit;font-size:11px;font-weight:750;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}',
+    '.cart-toggle svg{width:17px;height:17px}.cart-badge{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--green);color:white;font-size:10px}',
+    '.add-to-pickup{width:100%;min-height:39px;margin-top:11px;border:0;border-radius:10px;background:var(--green);color:white;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.add-to-pickup:hover{background:var(--deep)}',
+    '.pickup-overlay{position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:16px;background:rgba(12,35,21,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}',
+    '.pickup-dialog{width:min(560px,100%);max-height:min(92vh,780px);overflow:auto;padding:24px;border:1px solid rgba(255,255,255,.72);border-radius:22px;background:rgba(250,252,248,.96);color:var(--ink);box-shadow:0 28px 90px rgba(4,28,13,.25)}',
+    '.pickup-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.pickup-dialog-head h2{margin:2px 0 5px;font-size:25px;letter-spacing:-.7px}.pickup-dialog-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.pickup-kicker{font-size:10px!important;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--green)!important}',
+    '.pickup-close{flex:0 0 36px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.7);color:var(--ink);font:inherit;font-size:22px;cursor:pointer}',
+    '.pickup-lines{display:grid;gap:9px;margin:20px 0 12px}.pickup-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.62)}.pickup-line h3{margin:0;font-size:13px}.pickup-line p{margin:4px 0 0;color:var(--muted);font-size:11px}.pickup-line-price{margin-top:5px;font-size:12px;font-weight:750;color:var(--green)}',
+    '.pickup-quantity{display:flex;align-items:center;gap:8px}.pickup-quantity button{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.pickup-quantity span{min-width:18px;text-align:center;font-size:12px;font-weight:750}',
+    '.pickup-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.pickup-total{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid var(--line);font-size:13px}.pickup-total strong{font-size:17px;color:var(--green)}.pickup-only-note{margin:0 0 14px;padding:11px 12px;border:1px solid #dcebd6;border-radius:11px;background:#f0f7ec;color:#315f3b;font-size:11px;font-weight:750}',
+    '.pickup-primary{width:100%;min-height:44px;border:0;border-radius:11px;background:var(--green);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.pickup-primary:hover{background:var(--deep)}.pickup-primary:disabled{opacity:.6;cursor:wait}.pickup-checkout{display:grid;gap:11px;margin-top:14px;padding-top:15px;border-top:1px solid var(--line)}.pickup-checkout[hidden]{display:none}.pickup-checkout label{display:grid;gap:6px;font-size:11px;font-weight:750}.pickup-checkout input,.pickup-checkout textarea{width:100%;min-height:42px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.74);color:var(--ink);font:inherit;font-size:13px}.pickup-checkout textarea{min-height:70px;resize:vertical}.pickup-message{min-height:18px;margin:0;text-align:center;color:var(--muted);font-size:12px;line-height:1.4}.pickup-message:empty{display:none}',
+    '.pickup-account-section{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}.pickup-account-section h3{margin:0 0 9px;font-size:16px}.pickup-order-list{display:grid;gap:10px}.pickup-order-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.pickup-order-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.pickup-order-top strong{font-size:12px}.pickup-status{display:inline-flex;padding:5px 8px;border-radius:99px;background:#edf5e9;color:#356843;font-size:10px;font-weight:800}.pickup-order-items{margin:9px 0 5px;padding-left:17px;color:var(--muted);font-size:11px;line-height:1.55}.pickup-order-meta{color:var(--muted);font-size:10px}.pickup-admin-controls{display:flex;gap:7px;margin-top:10px}.pickup-admin-controls select{min-width:0;flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:inherit;font-size:11px}.pickup-admin-controls button{padding:8px 10px;border:0;border-radius:9px;background:var(--green);color:#fff;font:inherit;font-size:11px;font-weight:750;cursor:pointer}',
+    'html[data-theme="dark"] .cart-toggle{background:rgba(25,44,31,.78);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-dialog{background:rgba(23,41,29,.97);border-color:rgba(194,222,194,.18)}html[data-theme="dark"] .pickup-close,html[data-theme="dark"] .pickup-line,html[data-theme="dark"] .pickup-order-card{background:rgba(25,44,31,.72);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-only-note{background:#203a28;border-color:#355a3b;color:#cae9c6}html[data-theme="dark"] .pickup-checkout input,html[data-theme="dark"] .pickup-checkout textarea,html[data-theme="dark"] .pickup-admin-controls select{background:#14251a;border-color:#304736;color:var(--ink)}',
+    '@media(max-width:560px){.cart-toggle{width:38px;justify-content:center;padding:0}.cart-toggle .cart-word{display:none}.pickup-dialog{padding:20px 16px;border-radius:19px}.pickup-dialog-head h2{font-size:22px}.pickup-line{padding:10px}.pickup-admin-controls{flex-direction:column}}'
+  ].join('');
+  document.head.appendChild(style);
+
+  const nav = document.querySelector('.nav-actions');
+  const accountToggle = document.querySelector('#accountToggle');
+  const cartToggle = document.createElement('button');
+  cartToggle.type = 'button';
+  cartToggle.className = 'cart-toggle';
+  cartToggle.id = 'pickupCartToggle';
+  cartToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span class="cart-word">Pickup</span><span class="cart-badge" id="pickupCartBadge">0</span>';
+  cartToggle.setAttribute('aria-label', text('openCart'));
+  accountToggle.insertAdjacentElement('afterend', cartToggle);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'pickup-overlay';
+  overlay.id = 'pickupOverlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'pickupTitle');
+  overlay.style.display = 'none';
+  overlay.innerHTML = '<section class="pickup-dialog"><div class="pickup-dialog-head"><div><p class="pickup-kicker">Agrijunction · Store pickup</p><h2 id="pickupTitle"></h2><p id="pickupIntro"></p></div><button class="pickup-close" id="pickupClose" type="button" aria-label="Close cart">×</button></div><div class="pickup-lines" id="pickupLines"></div><p class="pickup-empty" id="pickupEmpty"></p><div class="pickup-total" id="pickupTotalRow"><span id="pickupTotalLabel"></span><strong id="pickupTotalValue"></strong></div><p class="pickup-only-note" id="pickupOnlyNote"></p><button class="pickup-primary" id="pickupContinue" type="button"></button><form class="pickup-checkout" id="pickupCheckout" hidden><label><span id="pickupNameLabel"></span><input id="pickupName" name="name" autocomplete="name" maxlength="120" required></label><label><span id="pickupPhoneLabel"></span><input id="pickupPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required></label><label><span id="pickupNoteLabel"></span><textarea id="pickupNote" name="note" maxlength="500"></textarea></label><button class="pickup-primary" id="pickupSubmit" type="submit"></button><p class="pickup-message" id="pickupMessage" role="status" aria-live="polite"></p></form></section>';
+  document.body.appendChild(overlay);
+
+  function updateCartBadge() {
+    const count = cartLines().reduce(function (sum, line) { return sum + line.quantity; }, 0);
+    document.querySelector('#pickupCartBadge').textContent = String(count);
+    cartToggle.setAttribute('aria-label', text('openCart') + ' (' + count + ')');
+  }
+
+  function openCart() {
+    renderCart();
+    overlay.style.display = 'grid';
+    document.body.style.overflow = 'hidden';
+    document.querySelector('#pickupClose').focus();
+  }
+
+  function closeCart() {
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function renderCart() {
+    document.querySelector('#pickupTitle').textContent = text('cart');
+    document.querySelector('#pickupIntro').textContent = text('intro');
+    document.querySelector('#pickupEmpty').textContent = text('empty');
+    document.querySelector('#pickupTotalLabel').textContent = text('total');
+    document.querySelector('#pickupOnlyNote').textContent = text('pickupOnly');
+    document.querySelector('#pickupContinue').textContent = text('continue');
+    document.querySelector('#pickupNameLabel').textContent = text('name');
+    document.querySelector('#pickupPhoneLabel').textContent = text('phone');
+    document.querySelector('#pickupNoteLabel').textContent = text('note');
+    document.querySelector('#pickupSubmit').textContent = text('place');
+    document.querySelector('#pickupClose').setAttribute('aria-label', text('close'));
+    const lines = cartLines();
+    const linesNode = document.querySelector('#pickupLines');
+    const emptyNode = document.querySelector('#pickupEmpty');
+    const totalRow = document.querySelector('#pickupTotalRow');
+    const note = document.querySelector('#pickupOnlyNote');
+    const continueButton = document.querySelector('#pickupContinue');
+    const form = document.querySelector('#pickupCheckout');
+    emptyNode.hidden = lines.length > 0;
+    totalRow.hidden = lines.length === 0;
+    note.hidden = lines.length === 0;
+    continueButton.hidden = lines.length === 0;
+    if (!lines.length) form.hidden = true;
+    linesNode.innerHTML = lines.map(function (line) {
+      const product = line.product;
+      return '<article class="pickup-line"><div><h3>' + escapeHtml(lang === 'hi' ? product.hi : product.name) + '</h3><p>' + escapeHtml(lang === 'hi' ? product.hiVariant : product.variant) + '</p><div class="pickup-line-price">' + money(product.price * line.quantity) + '</div></div><div class="pickup-quantity"><button type="button" data-cart-minus="' + escapeHtml(line.id) + '" aria-label="Decrease quantity">−</button><span>' + line.quantity + '</span><button type="button" data-cart-plus="' + escapeHtml(line.id) + '" aria-label="Increase quantity">+</button></div></article>';
+    }).join('');
+    const total = lines.reduce(function (sum, line) { return sum + line.product.price * line.quantity; }, 0);
+    document.querySelector('#pickupTotalValue').textContent = money(total);
+  }
+
+  function addProduct(product, button) {
+    const id = productId(product);
+    const current = Number(cart[id]) || 0;
+    if (current >= product.qty) return;
+    cart[id] = current + 1;
+    saveCart();
+    if (button) {
+      const oldText = button.textContent;
+      button.textContent = text('pickupAdded');
+      window.setTimeout(function () { if (button.isConnected) button.textContent = oldText; }, 900);
+    }
+  }
+
+  function enhanceProductCards() {
+    grid.querySelectorAll('.card').forEach(function (card) {
+      if (card.querySelector('.add-to-pickup')) return;
+      const heading = card.querySelector('h3');
+      if (!heading) return;
+      const title = heading.textContent.trim();
+      const product = products.find(function (item) { return item.name === title || item.hi === title; });
+      if (!product || product.qty < 1) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'add-to-pickup';
+      button.dataset.addPickup = productId(product);
+      button.textContent = text('pickupButton');
+      card.appendChild(button);
+    });
+  }
+
+  const productObserver = new MutationObserver(enhanceProductCards);
+  productObserver.observe(grid, { childList: true });
+  enhanceProductCards();
+  grid.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-add-pickup]');
+    if (!button) return;
+    const product = products.find(function (item) { return productId(item) === button.dataset.addPickup; });
+    if (product) addProduct(product, button);
+  });
+  cartToggle.addEventListener('click', openCart);
+  document.querySelector('#pickupClose').addEventListener('click', closeCart);
+  overlay.addEventListener('click', function (event) { if (event.target === overlay) closeCart(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && overlay.style.display !== 'none') closeCart(); });
+  document.querySelector('#pickupLines').addEventListener('click', function (event) {
+    const minus = event.target.closest('[data-cart-minus]');
+    const plus = event.target.closest('[data-cart-plus]');
+    const id = minus ? minus.dataset.cartMinus : plus ? plus.dataset.cartPlus : null;
+    if (!id) return;
+    const product = products.find(function (item) { return productId(item) === id; });
+    if (!product) return;
+    const next = (Number(cart[id]) || 0) + (plus ? 1 : -1);
+    if (next < 1) delete cart[id];
+    else cart[id] = Math.min(next, product.qty);
+    saveCart();
+  });
+  document.querySelector('#pickupContinue').addEventListener('click', async function () {
+    document.querySelector('#pickupCheckout').hidden = false;
+    document.querySelector('#pickupMessage').textContent = '';
+    try {
+      const session = await restoreCustomerSession();
+      if (!session) {
+        document.querySelector('#pickupMessage').textContent = text('login');
+        closeCart();
+        openAccount();
+        document.querySelector('#accountStatus').textContent = text('login');
+        return;
+      }
+      const profile = await loadCustomerProfile(session);
+      if (!document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
+      if (!document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
+    } catch (_) {}
+    document.querySelector('#pickupName').focus();
+  });
+  document.querySelector('#pickupCheckout').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const submit = document.querySelector('#pickupSubmit');
+    const status = document.querySelector('#pickupMessage');
+    status.textContent = '';
+    submit.disabled = true;
+    submit.textContent = text('placing');
+    try {
+      const session = await restoreCustomerSession();
+      if (!session) throw new Error(text('login'));
+      const lines = cartLines();
+      if (!lines.length) throw new Error(text('empty'));
+      const items = lines.map(function (line) {
+        return {
+          product_id: line.id,
+          name: line.product.name,
+          variant: line.product.variant,
+          quantity: line.quantity,
+          unit_price: line.product.price
+        };
+      });
+      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/rpc/create_pickup_order', {
+        method: 'POST',
+        headers: {
+          apikey: interestBackend.publishableKey,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          p_items: items,
+          p_customer_name: document.querySelector('#pickupName').value.trim(),
+          p_customer_phone: document.querySelector('#pickupPhone').value.trim(),
+          p_pickup_note: document.querySelector('#pickupNote').value.trim()
+        })
+      });
+      let data = {};
+      try { data = await response.json(); } catch (_) {}
+      if (!response.ok) throw new Error(data.message || data.details || text('orderFailed'));
+      cart = {};
+      saveCart();
+      document.querySelector('#pickupCheckout').reset();
+      document.querySelector('#pickupCheckout').hidden = true;
+      status.textContent = text('success') + ' ' + text('order') + ' #' + data.order_number + '.';
+    } catch (error) {
+      status.textContent = error.message || text('orderFailed');
+    } finally {
+      submit.disabled = false;
+      submit.textContent = text('place');
+    }
+  });
+
+  function orderStatusLabel(status) {
+    const keys = { pending: 'pending', accepted: 'accepted', ready: 'ready', collected: 'collected', cancelled: 'cancelled' };
+    return text(keys[status] || 'pending');
+  }
+
+  function orderCard(order, isAdmin) {
+    const lines = Array.isArray(order.items) ? order.items : [];
+    const itemText = lines.map(function (item) {
+      return '<li>' + escapeHtml(item.name) + ' × ' + Number(item.quantity || 0) + ' · ' + money(Number(item.unit_price || 0) * Number(item.quantity || 0)) + '</li>';
+    }).join('');
+    const date = new Date(order.created_at).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN');
+    const statusOptions = ['pending', 'accepted', 'ready', 'collected', 'cancelled'];
+    const controls = isAdmin ? '<div class="pickup-admin-controls"><select data-order-status="' + escapeHtml(order.id) + '">' + statusOptions.map(function (status) {
+      return '<option value="' + status + '"' + (order.status === status ? ' selected' : '') + '>' + escapeHtml(orderStatusLabel(status)) + '</option>';
+    }).join('') + '</select><button type="button" data-save-order="' + escapeHtml(order.id) + '">' + escapeHtml(text('saveStatus')) + '</button></div>' : '';
+    return '<article class="pickup-order-card"><div class="pickup-order-top"><strong>' + escapeHtml(text('order')) + ' #' + escapeHtml(order.order_number) + '</strong><span class="pickup-status">' + escapeHtml(orderStatusLabel(order.status)) + '</span></div>' +
+      (isAdmin ? '<div class="pickup-order-meta">' + escapeHtml(order.customer_name) + ' · ' + escapeHtml(order.customer_phone) + '</div>' : '') +
+      '<ul class="pickup-order-items">' + itemText + '</ul><div class="pickup-order-meta">' + escapeHtml(date) + ' · ' + escapeHtml(text('total')) + ': ' + money(Number(order.estimated_total || 0)) + '</div>' +
+      (order.pickup_note ? '<div class="pickup-order-meta">' + escapeHtml(order.pickup_note) + '</div>' : '') + controls + '</article>';
+  }
+
+  async function fetchPickupOrders(session) {
+    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?select=id,order_number,customer_id,customer_name,customer_phone,items,estimated_total,pickup_note,status,created_at&order=created_at.desc&limit=50';
+    const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey, Authorization: 'Bearer ' + session.access_token } });
+    let data = [];
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data.message || data.details || text('loadFailed'));
+    return data;
+  }
+
+  async function isShopAdmin(session) {
+    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/shop_admins?select=user_id&user_id=eq.' + encodeURIComponent(session.user.id);
+    const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey, Authorization: 'Bearer ' + session.access_token } });
+    if (!response.ok) return false;
+    const rows = await response.json();
+    return rows.length > 0;
+  }
+
+  function showOrdersIn(node, orders, admin) {
+    node.innerHTML = orders.length ? orders.map(function (order) { return orderCard(order, admin); }).join('') :
+      '<p class="account-status">' + escapeHtml(text('noOrders')) + '</p>';
+  }
+
+  async function refreshPickupOrders() {
+    const customerList = document.querySelector('#customerPickupOrders');
+    const ownerPanel = document.querySelector('#shopOrdersPanel');
+    if (!customerList || !ownerPanel) return;
+    try {
+      const session = await restoreCustomerSession();
+      if (!session) return;
+      const profile = await loadCustomerProfile(session);
+      if (profile && !document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
+      if (profile && !document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
+      const admin = await isShopAdmin(session);
+      const orders = await fetchPickupOrders(session);
+      showOrdersIn(customerList, orders.filter(function (order) { return order.customer_id === session.user.id; }), false);
+      ownerPanel.hidden = !admin;
+      if (admin) showOrdersIn(document.querySelector('#shopPickupOrders'), orders, true);
+    } catch (error) {
+      customerList.innerHTML = '<p class="account-status">' + escapeHtml(error.message || text('loadFailed')) + '</p>';
+      ownerPanel.hidden = true;
+    }
+  }
+
+  document.querySelector('#accountToggle').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
+  document.querySelector('#accountSignOut').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
+  document.querySelector('#profileStatus').insertAdjacentHTML('afterend',
+    '<section class="pickup-account-section"><h3 id="customerOrdersTitle"></h3><div class="pickup-order-list" id="customerPickupOrders"><p class="account-status"></p></div></section>' +
+    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>');
+  document.querySelector('#shopPickupOrders').addEventListener('click', async function (event) {
+    const button = event.target.closest('[data-save-order]');
+    if (!button) return;
+    const session = await restoreCustomerSession();
+    if (!session) return;
+    const statusSelect = document.querySelector('[data-order-status="' + button.dataset.saveOrder + '"]');
+    button.disabled = true;
+    try {
+      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(button.dataset.saveOrder), {
+        method: 'PATCH',
+        headers: {
+          apikey: interestBackend.publishableKey,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ status: statusSelect.value, updated_at: new Date().toISOString() })
+      });
+      if (!response.ok) throw new Error(text('loadFailed'));
+      await refreshPickupOrders();
+    } catch (error) {
+      window.alert(error.message || text('loadFailed'));
+      button.disabled = false;
+    }
+  });
+
+  function refreshPickupLabels() {
+    document.querySelector('#customerOrdersTitle').textContent = text('orders');
+    document.querySelector('#shopOrdersTitle').textContent = text('shopOrders');
+    document.querySelector('#shopOrdersIntro').textContent = text('shopIntro');
+    cartToggle.setAttribute('aria-label', text('openCart') + ' (' + cartLines().reduce(function (sum, line) { return sum + line.quantity; }, 0) + ')');
+    cartToggle.querySelector('.cart-word').textContent = lang === 'hi' ? 'कार्ट' : 'Pickup';
+    document.querySelectorAll('.add-to-pickup').forEach(function (button) { button.textContent = text('pickupButton'); });
+    renderCart();
+  }
+
+  document.querySelectorAll('.language-options button').forEach(function (button) {
+    button.addEventListener('click', function () { window.setTimeout(refreshPickupLabels, 0); });
+  });
+  updateCartBadge();
+  refreshPickupLabels();
+})();
+
 </script></body></html>
-
-
-
-
-
-
-
-
-
-
-
-
