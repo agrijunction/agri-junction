@@ -241,7 +241,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   }
 
   function productId(product) {
-    return product.interestId || product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return product.id || product.interestId || product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
   function cartLines() {
@@ -279,6 +279,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     'html[data-theme="dark"] .cart-toggle{background:rgba(25,44,31,.78);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-dialog{background:rgba(23,41,29,.97);border-color:rgba(194,222,194,.18)}html[data-theme="dark"] .pickup-close,html[data-theme="dark"] .pickup-line,html[data-theme="dark"] .pickup-order-card{background:rgba(25,44,31,.72);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-only-note{background:#203a28;border-color:#355a3b;color:#cae9c6}html[data-theme="dark"] .pickup-checkout input,html[data-theme="dark"] .pickup-checkout textarea,html[data-theme="dark"] .pickup-admin-controls select{background:#14251a;border-color:#304736;color:var(--ink)}',
     '@media(max-width:560px){.cart-toggle{width:38px;justify-content:center;padding:0}.cart-toggle .cart-word{display:none}.pickup-dialog{padding:20px 16px;border-radius:19px}.pickup-dialog-head h2{font-size:22px}.pickup-line{padding:10px}.pickup-admin-controls{flex-direction:column}}'
   ].join('');
+  style.textContent += '.shop-product-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.shop-product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.shop-product-head strong{display:block;font-size:12px}.shop-product-head small{display:block;margin-top:4px;color:var(--muted);font-size:10px}.shop-product-remove{border:0;background:transparent;color:#a34035;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.shop-product-controls{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:6px;align-items:end;margin-top:9px}.shop-product-controls label{display:grid;gap:4px;color:var(--muted);font-size:9px;font-weight:750}.shop-product-controls input{width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:12px}.shop-product-controls button{min-height:34px;padding:0 9px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-size:10px;font-weight:750;cursor:pointer}.shop-product-controls .shop-stock-toggle{background:#e9f2e5;color:#2b6439}#shopAddProductTitle{margin:20px 0 0;font-size:14px}html[data-theme="dark"] .shop-product-card{background:rgba(25,44,31,.72);border-color:#344b38}html[data-theme="dark"] .shop-product-controls input{background:#14251a;border-color:#304736;color:var(--ink)}html[data-theme="dark"] .shop-product-controls .shop-stock-toggle{background:#24432d;color:#c9ecc8}@media(max-width:420px){.shop-product-controls{grid-template-columns:1fr 1fr}.shop-product-controls label{grid-column:1/-1}}';
   document.head.appendChild(style);
 
   const nav = document.querySelector('.nav-actions');
@@ -432,13 +433,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       const lines = cartLines();
       if (!lines.length) throw new Error(text('empty'));
       const items = lines.map(function (line) {
-        return {
-          product_id: line.id,
-          name: line.product.name,
-          variant: line.product.variant,
-          quantity: line.quantity,
-          unit_price: line.product.price
-        };
+        return { product_id: line.id, quantity: line.quantity };
       });
       const requestHeaders = {
         apikey: interestBackend.publishableKey,
@@ -517,7 +512,8 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   async function refreshPickupOrders() {
     const customerList = document.querySelector('#customerPickupOrders');
     const ownerPanel = document.querySelector('#shopOrdersPanel');
-    if (!customerList || !ownerPanel) return;
+    const productsPanel = document.querySelector('#shopProductsPanel');
+    if (!customerList || !ownerPanel || !productsPanel) return;
     try {
       const session = await restoreCustomerSession();
       if (!session) return;
@@ -528,10 +524,16 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       const orders = await fetchPickupOrders(session);
       showOrdersIn(customerList, orders.filter(function (order) { return order.customer_id === session.user.id; }), false);
       ownerPanel.hidden = !admin;
-      if (admin) showOrdersIn(document.querySelector('#shopPickupOrders'), orders, true);
+      productsPanel.hidden = !admin;
+      if (admin) {
+        showOrdersIn(document.querySelector('#shopPickupOrders'), orders, true);
+        await refreshShopCatalog();
+        renderShopProducts();
+      }
     } catch (error) {
       customerList.innerHTML = '<p class="account-status">' + escapeHtml(error.message || text('loadFailed')) + '</p>';
       ownerPanel.hidden = true;
+      productsPanel.hidden = true;
     }
   }
 
@@ -539,7 +541,158 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   document.querySelector('#accountSignOut').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
   document.querySelector('#profileStatus').insertAdjacentHTML('afterend',
     '<section class="pickup-account-section"><h3 id="customerOrdersTitle"></h3><div class="pickup-order-list" id="customerPickupOrders"><p class="account-status"></p></div></section>' +
-    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>');
+    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
+    '<section class="pickup-account-section" id="shopProductsPanel" hidden><h3 id="shopProductsTitle"></h3><div class="pickup-order-list" id="shopProductList"></div><h4 id="shopAddProductTitle"></h4><form class="account-form" id="shopAddProductForm"><label class="account-field"><span id="shopNameLabel"></span><input id="shopNewName" maxlength="120" required></label><label class="account-field"><span id="shopHindiNameLabel"></span><input id="shopNewHindiName" maxlength="120"></label><label class="account-field"><span id="shopVariantLabel"></span><input id="shopNewVariant" maxlength="160" required></label><label class="account-field"><span id="shopHindiVariantLabel"></span><input id="shopNewHindiVariant" maxlength="160"></label><label class="account-field"><span id="shopCategoryLabel"></span><select id="shopNewCategory"><option>Seeds</option><option>Fertilizers</option><option>Equipment</option><option>Crop care</option><option>Other</option></select></label><label class="account-field"><span id="shopPriceLabel"></span><input id="shopNewPrice" type="number" min="0" step="0.01" required></label><label class="account-field"><span id="shopStockLabel"></span><select id="shopNewStock"><option value="available">Available</option><option value="out">Out of stock</option></select></label><button class="account-submit" id="shopAddProductButton" type="submit"></button><p class="account-status" id="shopProductStatus" role="status" aria-live="polite"></p></form></section>');
+
+  function renderShopProducts() {
+    const list = document.querySelector('#shopProductList');
+    if (!list) return;
+    list.innerHTML = products.map(function (product) {
+      const inStock = product.qty > 0;
+      return '<article class="shop-product-card"><div class="shop-product-head"><div><strong>' + escapeHtml(lang === 'hi' ? (product.hi || product.name) : product.name) + '</strong><small>' + escapeHtml(product.category) + ' · ' + (inStock ? escapeHtml(text('available')) : escapeHtml(text('outOfStock'))) + '</small></div><button type="button" class="shop-product-remove" data-product-remove="' + escapeHtml(productId(product)) + '">' + escapeHtml(text('removeProduct')) + '</button></div><div class="shop-product-controls"><label>' + escapeHtml(text('productPrice')) + '<input type="number" min="0" step="0.01" value="' + Number(product.price).toFixed(2) + '" data-product-price="' + escapeHtml(productId(product)) + '"></label><button type="button" data-price-save="' + escapeHtml(productId(product)) + '">' + escapeHtml(text('savePrice')) + '</button><label>' + escapeHtml(text('productQty')) + '<input type="number" min="0" step="1" value="' + Number(product.qty) + '" data-product-qty="' + escapeHtml(productId(product)) + '"></label><button type="button" data-stock-save="' + escapeHtml(productId(product)) + '">' + escapeHtml(text('saveStock')) + '</button><button type="button" class="shop-stock-toggle" data-stock-toggle="' + escapeHtml(productId(product)) + '">' + escapeHtml(inStock ? text('markOut') : text('markAvailable')) + '</button></div></article>';
+    }).join('') || '<p class="account-status">' + escapeHtml(text('noProducts')) + '</p>';
+  }
+
+  async function refreshShopCatalog() {
+    try {
+      const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/shop_products?select=id,name,hi_name,variant,hi_variant,category,price,qty,icon,wash,interest_id,interest_cycle&active=eq.true&order=sort_order.asc,name.asc';
+      const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey } });
+      if (!response.ok) return false;
+      const rows = await response.json();
+      if (!Array.isArray(rows)) return false;
+      products.splice.apply(products, [0, products.length].concat(rows.map(function (row) {
+        return {
+          id: row.id,
+          name: row.name,
+          hi: row.hi_name || row.name,
+          variant: row.variant || '',
+          hiVariant: row.hi_variant || row.variant || '',
+          category: row.category || 'Other',
+          price: Number(row.price),
+          qty: Number(row.qty),
+          icon: row.icon || '🌱',
+          wash: row.wash || '#edf4dc',
+          interestId: row.interest_id || row.id,
+          interestCycle: Number(row.interest_cycle) || 1
+        };
+      })));
+      setChips();
+      saveCart();
+      renderShopProducts();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function shopProductRequest(path, method, body, session) {
+    const headers = {
+      apikey: interestBackend.publishableKey,
+      Authorization: 'Bearer ' + session.access_token,
+      'Content-Type': 'application/json',
+      Prefer: method === 'POST' ? 'return=representation' : 'return=minimal'
+    };
+    const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/' + path, {
+      method: method,
+      headers: headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) })
+    });
+    let data = null;
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data && (data.message || data.details) || text('productError'));
+    return data;
+  }
+
+  function newProductId(name) {
+    const slug = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'product';
+    return slug + '-' + Math.random().toString(36).slice(2, 8);
+  }
+
+  document.querySelector('#shopProductList').addEventListener('click', async function (event) {
+    const removeButton = event.target.closest('[data-product-remove]');
+    const priceButton = event.target.closest('[data-price-save]');
+    const stockSaveButton = event.target.closest('[data-stock-save]');
+    const stockButton = event.target.closest('[data-stock-toggle]');
+    if (!removeButton && !priceButton && !stockSaveButton && !stockButton) return;
+    const session = await restoreCustomerSession();
+    if (!session || !(await isShopAdmin(session))) return;
+    const id = removeButton ? removeButton.dataset.productRemove : priceButton ? priceButton.dataset.priceSave : stockSaveButton ? stockSaveButton.dataset.stockSave : stockButton.dataset.stockToggle;
+    const status = document.querySelector('#shopProductStatus');
+    status.textContent = '';
+    try {
+      if (removeButton) {
+        if (!window.confirm(text('confirmRemove'))) return;
+        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'DELETE', undefined, session);
+        status.textContent = text('productRemoved');
+      } else if (priceButton) {
+        const priceInput = document.querySelector('[data-product-price="' + id + '"]');
+        const price = Number(priceInput.value);
+        if (!Number.isFinite(price) || price < 0) throw new Error(text('productError'));
+        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'PATCH', { price: price, updated_at: new Date().toISOString() }, session);
+        status.textContent = text('productSaved');
+      } else if (stockSaveButton) {
+        const product = products.find(function (item) { return productId(item) === id; });
+        const quantity = Number(document.querySelector('[data-product-qty="' + id + '"]').value);
+        if (!product || !Number.isInteger(quantity) || quantity < 0 || quantity > 1000000) throw new Error(text('productError'));
+        const update = { qty: quantity, updated_at: new Date().toISOString() };
+        if (product.qty === 0 && quantity > 0) update.interest_cycle = (product.interestCycle || 1) + 1;
+        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'PATCH', update, session);
+        status.textContent = text('productSaved');
+      } else {
+        const product = products.find(function (item) { return productId(item) === id; });
+        if (!product) throw new Error(text('productError'));
+        const update = product.qty > 0
+          ? { qty: 0, updated_at: new Date().toISOString() }
+          : { qty: 1, interest_cycle: (product.interestCycle || 1) + 1, updated_at: new Date().toISOString() };
+        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'PATCH', update, session);
+        status.textContent = text('productSaved');
+      }
+      await refreshShopCatalog();
+    } catch (error) {
+      status.textContent = error.message || text('productError');
+    }
+  });
+
+  document.querySelector('#shopAddProductForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const button = document.querySelector('#shopAddProductButton');
+    const status = document.querySelector('#shopProductStatus');
+    status.textContent = '';
+    button.disabled = true;
+    try {
+      const session = await restoreCustomerSession();
+      if (!session || !(await isShopAdmin(session))) throw new Error(text('productError'));
+      const name = document.querySelector('#shopNewName').value.trim();
+      const price = Number(document.querySelector('#shopNewPrice').value);
+      if (!name || !Number.isFinite(price) || price < 0) throw new Error(text('productError'));
+      const id = newProductId(name);
+      const inStock = document.querySelector('#shopNewStock').value === 'available';
+      await shopProductRequest('shop_products', 'POST', {
+        id: id,
+        name: name,
+        hi_name: document.querySelector('#shopNewHindiName').value.trim() || name,
+        variant: document.querySelector('#shopNewVariant').value.trim(),
+        hi_variant: document.querySelector('#shopNewHindiVariant').value.trim() || document.querySelector('#shopNewVariant').value.trim(),
+        category: document.querySelector('#shopNewCategory').value,
+        price: price,
+        qty: inStock ? 1 : 0,
+        icon: '🌱',
+        wash: '#edf4dc',
+        interest_id: id,
+        interest_cycle: 1,
+        sort_order: products.length + 1,
+        active: true
+      }, session);
+      document.querySelector('#shopAddProductForm').reset();
+      status.textContent = text('productAdded');
+      await refreshShopCatalog();
+    } catch (error) {
+      status.textContent = error.message || text('productError');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   document.querySelector('#shopPickupOrders').addEventListener('click', async function (event) {
     const button = event.target.closest('[data-save-order]');
     if (!button) return;
@@ -570,6 +723,19 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     document.querySelector('#customerOrdersTitle').textContent = text('orders');
     document.querySelector('#shopOrdersTitle').textContent = text('shopOrders');
     document.querySelector('#shopOrdersIntro').textContent = text('shopIntro');
+    document.querySelector('#shopProductsTitle').textContent = text('productsTitle');
+    document.querySelector('#shopAddProductTitle').textContent = text('addProduct');
+    document.querySelector('#shopNameLabel').textContent = text('productName');
+    document.querySelector('#shopHindiNameLabel').textContent = text('hindiName');
+    document.querySelector('#shopVariantLabel').textContent = text('productVariant');
+    document.querySelector('#shopHindiVariantLabel').textContent = text('hindiVariant');
+    document.querySelector('#shopCategoryLabel').textContent = text('productCategory');
+    document.querySelector('#shopPriceLabel').textContent = text('productPrice');
+    document.querySelector('#shopStockLabel').textContent = text('productStock');
+    document.querySelector('#shopAddProductButton').textContent = text('addProduct');
+    document.querySelector('#shopNewStock').options[0].textContent = text('available');
+    document.querySelector('#shopNewStock').options[1].textContent = text('outOfStock');
+    renderShopProducts();
     cartToggle.setAttribute('aria-label', text('openCart') + ' (' + cartLines().reduce(function (sum, line) { return sum + line.quantity; }, 0) + ')');
     cartToggle.querySelector('.cart-word').textContent = lang === 'hi' ? 'कार्ट' : 'Pickup';
     document.querySelectorAll('.add-to-pickup').forEach(function (button) { button.textContent = text('pickupButton'); });
@@ -579,8 +745,68 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   document.querySelectorAll('.language-options button').forEach(function (button) {
     button.addEventListener('click', function () { window.setTimeout(refreshPickupLabels, 0); });
   });
+
+  Object.assign(labels.en, {
+    productsTitle: 'Manage products', addProduct: 'Add product', productName: 'Product name',
+    hindiName: 'Hindi name (optional)', productVariant: 'Variant / pack size',
+    hindiVariant: 'Hindi variant (optional)', productCategory: 'Category', productPrice: 'Price',
+    productStock: 'Stock status', productQty: 'Quantity', saveStock: 'Save stock',
+    available: 'Available', outOfStock: 'Out of stock',
+    savePrice: 'Save price', markAvailable: 'Mark available', markOut: 'Mark out of stock',
+    removeProduct: 'Remove', productAdded: 'Product added.', productSaved: 'Product updated.',
+    productRemoved: 'Product removed.', productError: 'Could not update products. Try again.',
+    confirmRemove: 'Remove this product from the shop?', noProducts: 'No products listed yet.'
+  });
+  Object.assign(labels.hi, {
+    productsTitle: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0938\u0902\u092d\u093e\u0932\u0947\u0902',
+    addProduct: '\u0909\u0924\u094d\u092a\u093e\u0926 \u091c\u094b\u0921\u093c\u0947\u0902',
+    productName: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0915\u093e \u0928\u093e\u092e',
+    hindiName: '\u0939\u093f\u0928\u094d\u0926\u0940 \u0928\u093e\u092e (\u091c\u093c\u0930\u0942\u0930\u0940 \u0928\u0939\u0940\u0902)',
+    productVariant: '\u0935\u0947\u0930\u093f\u090f\u0902\u091f / \u092a\u0948\u0915 \u0938\u093e\u0907\u091c\u093c',
+    hindiVariant: '\u0939\u093f\u0928\u094d\u0926\u0940 \u0935\u0947\u0930\u093f\u090f\u0902\u091f (\u091c\u093c\u0930\u0942\u0930\u0940 \u0928\u0939\u0940\u0902)',
+    productCategory: '\u0936\u094d\u0930\u0947\u0923\u0940', productPrice: '\u0915\u0940\u092e\u0924',
+    productStock: '\u0936\u0941\u0930\u0941\u0906\u0924\u0940 \u0938\u094d\u091f\u0949\u0915',
+    productQty: '\u092e\u093e\u0924\u094d\u0930\u093e',
+    saveStock: '\u0938\u094d\u091f\u0949\u0915 \u0938\u0939\u0947\u091c\u0947\u0902',
+    available: '\u0909\u092a\u0932\u092c\u094d\u0927', outOfStock: '\u0938\u094d\u091f\u0949\u0915 \u092e\u0947\u0902 \u0928\u0939\u0940\u0902',
+    savePrice: '\u0915\u0940\u092e\u0924 \u0938\u0939\u0947\u091c\u0947\u0902',
+    markAvailable: '\u0909\u092a\u0932\u092c\u094d\u0927 \u0915\u0930\u0947\u0902',
+    markOut: '\u0938\u094d\u091f\u0949\u0915 \u0938\u092e\u093e\u092a\u094d\u0924 \u0915\u0930\u0947\u0902',
+    removeProduct: '\u0939\u091f\u093e\u090f\u0901',
+    productAdded: '\u0909\u0924\u094d\u092a\u093e\u0926 \u091c\u094b\u0921\u093c \u0926\u093f\u092f\u093e\u0964',
+    productSaved: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0905\u092a\u0921\u0947\u091f \u0939\u094b \u0917\u092f\u093e\u0964',
+    productRemoved: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0939\u091f\u093e \u0926\u093f\u092f\u093e\u0964',
+    productError: '\u0909\u0924\u094d\u092a\u093e\u0926 \u092c\u0926\u0932\u0928\u0947 \u092e\u0947\u0902 \u0926\u093f\u0915\u094d\u0915\u0924 \u0939\u0941\u0908\u0964 \u092b\u093f\u0930 \u0915\u094b\u0936\u093f\u0936 \u0915\u0930\u0947\u0902\u0964',
+    confirmRemove: '\u0915\u094d\u092f\u093e \u0907\u0938 \u0909\u0924\u094d\u092a\u093e\u0926 \u0915\u094b \u0926\u0941\u0915\u093e\u0928 \u0938\u0947 \u0939\u091f\u093e\u090f\u0901?',
+    noProducts: '\u0905\u092d\u0940 \u0915\u094b\u0908 \u0909\u0924\u094d\u092a\u093e\u0926 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964',
+    productStock: '\u0938\u094d\u091f\u0949\u0915 \u0938\u094d\u0925\u093f\u0924\u093f'
+  });
+  accountCopy.en.title = 'Shop owner access';
+  accountCopy.en.intro = 'Sign in to manage pickup requests.';
+  accountCopy.hi.title = 'दुकान मालिक का प्रवेश';
+  accountCopy.hi.intro = 'पिकअप अनुरोध देखने और संभालने के लिए साइन इन करें।';
+  document.querySelector('#accountToggle').style.display = 'none';
+  document.querySelector('#accountModeToggle').hidden = true;
+  document.querySelector('.brand').setAttribute('aria-label', 'Agrijunction home; click the name for shop owner access');
+  document.querySelector('.brand-name').style.cursor = 'pointer';
+  document.querySelector('.brand-name').setAttribute('title', 'Shop owner sign-in');
+  document.querySelector('.brand').addEventListener('click', function (event) {
+    if (!event.target.closest('.brand-name')) return;
+    event.preventDefault();
+    setAccountMode('signin');
+    openAccount();
+    window.setTimeout(refreshPickupOrders, 150);
+  });
+  document.querySelector('.brand').addEventListener('keydown', function (event) {
+    if (event.target !== this || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    setAccountMode('signin');
+    openAccount();
+    window.setTimeout(refreshPickupOrders, 150);
+  });
   updateCartBadge();
   refreshPickupLabels();
+  refreshShopCatalog();
 })();
 
 </script></body></html>
