@@ -1003,27 +1003,49 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     accept: 'स्वीकार', cancel: 'रद्द', acceptedReady: 'स्वीकार · तैयार होने का समय'
   });
   accountCopy.en.title = 'Shop owner access';
-  accountCopy.en.intro = 'Sign in to manage pickup requests.';
+  accountCopy.en.intro = 'Enter the shop password to open owner tools.';
   accountCopy.hi.title = 'दुकान मालिक का प्रवेश';
-  accountCopy.hi.intro = 'पिकअप अनुरोध देखने और संभालने के लिए साइन इन करें।';
+  accountCopy.hi.intro = 'दुकान के मालिक के टूल खोलने के लिए पासवर्ड दर्ज करें।';
   document.querySelector('#accountToggle').style.display = 'none';
   document.querySelector('#accountModeToggle').hidden = true;
   document.querySelector('.brand').setAttribute('aria-label', 'Agrijunction home; click the name for shop owner access');
   document.querySelector('.brand-name').style.cursor = 'pointer';
   document.querySelector('.brand-name').setAttribute('title', 'Shop owner sign-in');
+  const shopOwnerLoginEmail = 'shashank.tiwari.works@gmail.com';
+  function openShopOwnerPassword() {
+    const email = shopOwnerLoginEmail;
+    setAccountMode('signin');
+    const emailInput = document.querySelector('#accountEmailInput');
+    emailInput.value = email;
+    emailInput.required = false;
+    emailInput.closest('.account-field').hidden = true;
+    document.querySelector('#accountSignedOut').hidden = false;
+    document.querySelector('#accountProfile').hidden = true;
+    document.querySelector('#accountPassword').value = '';
+    document.querySelector('#accountOverlay').style.display = 'grid';
+    document.querySelector('#accountOverlay').setAttribute('aria-hidden', 'false');
+    document.querySelector('#accountStatus').textContent = '';
+    document.querySelector('#profileStatus').textContent = '';
+    window.setTimeout(function () { document.querySelector('#accountPassword').focus(); }, 0);
+  }
+  const ownerProfileNode = document.querySelector('#accountProfile');
+  new MutationObserver(function () {
+    if (ownerProfileNode.hidden) return;
+    restoreCustomerSession().then(async function (session) {
+      if (session && await isShopAdmin(session)) {
+        window.setTimeout(refreshPickupOrders, 120);
+      }
+    }).catch(function () {});
+  }).observe(ownerProfileNode, { attributes: true, attributeFilter: ['hidden'] });
   document.querySelector('.brand').addEventListener('click', function (event) {
     if (!event.target.closest('.brand-name')) return;
     event.preventDefault();
-    setAccountMode('signin');
-    openAccount();
-    window.setTimeout(refreshPickupOrders, 150);
+    openShopOwnerPassword();
   });
   document.querySelector('.brand').addEventListener('keydown', function (event) {
     if (event.target !== this || (event.key !== 'Enter' && event.key !== ' ')) return;
     event.preventDefault();
-    setAccountMode('signin');
-    openAccount();
-    window.setTimeout(refreshPickupOrders, 150);
+    openShopOwnerPassword();
   });
   updateCartBadge();
   refreshPickupLabels();
