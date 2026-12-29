@@ -304,6 +304,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   style.textContent += '.shop-product-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.shop-product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.shop-product-head strong{display:block;font-size:12px}.shop-product-head small{display:block;margin-top:4px;color:var(--muted);font-size:10px}.shop-product-remove{border:0;background:transparent;color:#a34035;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.shop-product-controls{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:6px;align-items:end;margin-top:9px}.shop-product-controls label{display:grid;gap:4px;color:var(--muted);font-size:9px;font-weight:750}.shop-product-controls input{width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:12px}.shop-product-controls button{min-height:34px;padding:0 9px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-size:10px;font-weight:750;cursor:pointer}.shop-product-controls .shop-stock-toggle{background:#e9f2e5;color:#2b6439}#shopAddProductTitle{margin:20px 0 0;font-size:14px}html[data-theme="dark"] .shop-product-card{background:rgba(25,44,31,.72);border-color:#344b38}html[data-theme="dark"] .shop-product-controls input{background:#14251a;border-color:#304736;color:var(--ink)}html[data-theme="dark"] .shop-product-controls .shop-stock-toggle{background:#24432d;color:#c9ecc8}@media(max-width:420px){.shop-product-controls{grid-template-columns:1fr 1fr}.shop-product-controls label{grid-column:1/-1}}';
   style.textContent += '.pickup-order-card[data-swipe-order]{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .16s ease,border-color .16s ease;cursor:grab}.pickup-order-card[data-swipe-order]::after{content:attr(data-swipe-label);position:absolute;right:10px;top:9px;padding:5px 8px;border-radius:99px;background:#e8f4e8;color:#28623a;font-size:10px;font-weight:800;opacity:0;pointer-events:none}.pickup-order-card[data-swipe-direction="left"]::after{right:auto;left:10px;background:#f9e9e6;color:#963b31}.pickup-order-card[data-swipe-direction]::after{opacity:1}.pickup-swipe-hint{margin-top:8px;color:var(--muted);font-size:10px}.pickup-swipe-hint strong{color:var(--green)}';
   style.textContent += 'body{padding-bottom:82px}.pickup-bottom-nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(360px,calc(100vw - 28px));padding:6px;border:1px solid #ffffffb8;border-radius:18px;background:rgba(250,252,248,.9);box-shadow:0 8px 35px #163a2540;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.pickup-bottom-button{min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.pickup-bottom-button svg{width:19px;height:19px}.pickup-bottom-button.active{background:var(--green);color:#fff}.pickup-bottom-button .cart-badge{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#246b3e18;color:var(--green);font-size:10px}.pickup-bottom-button.active .cart-badge{background:#ffffff35;color:#fff}.pickup-overlay{padding:14px 14px calc(88px + env(safe-area-inset-bottom))}.pickup-dialog{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);touch-action:pan-y;transition:transform .16s ease}.pickup-page[hidden]{display:none!important}html[data-theme="dark"] .pickup-bottom-nav{background:rgba(18,36,24,.94);border-color:#426247}html[data-theme="dark"] .pickup-bottom-button{color:#b8c7b8}html[data-theme="dark"] .pickup-bottom-button.active{background:var(--green);color:#102117}html[data-theme="dark"] .pickup-bottom-button.active .cart-badge{color:#102117}@media(min-width:700px){.pickup-bottom-nav{bottom:20px}}';
+  style.textContent += '.account-field[hidden],#accountSignupFields[hidden],#accountSignedOut[hidden],#accountProfile[hidden]{display:none!important}.shop-clear-orders{min-height:36px;margin:8px 0;padding:0 11px;border:1px solid #dfb7ad;border-radius:9px;background:#fff6f3;color:#98483b;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.shop-clear-orders:disabled{opacity:.6;cursor:wait}.shop-clear-status{margin:4px 0 8px}html[data-theme="dark"] .shop-clear-orders{background:#3b2623;border-color:#67403a;color:#f0b8ab}';
   document.head.appendChild(style);
 
   const bottomNav = document.createElement('nav');
@@ -718,7 +719,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   document.querySelector('#accountSignOut').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
   document.querySelector('#profileStatus').insertAdjacentHTML('afterend',
     '<section class="pickup-account-section"><h3 id="customerOrdersTitle"></h3><div class="pickup-order-list" id="customerPickupOrders"><p class="account-status"></p></div></section>' +
-    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
+    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><button type="button" class="shop-clear-orders" id="shopClearClosedOrders"></button><p class="account-status shop-clear-status" id="shopClearOrdersStatus" role="status" aria-live="polite"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
     '<section class="pickup-account-section" id="shopProductsPanel" hidden><h3 id="shopProductsTitle"></h3><div class="pickup-order-list" id="shopProductList"></div><h4 id="shopAddProductTitle"></h4><form class="account-form" id="shopAddProductForm"><label class="account-field"><span id="shopNameLabel"></span><input id="shopNewName" maxlength="120" required></label><label class="account-field"><span id="shopHindiNameLabel"></span><input id="shopNewHindiName" maxlength="120"></label><label class="account-field"><span id="shopVariantLabel"></span><input id="shopNewVariant" maxlength="160" required></label><label class="account-field"><span id="shopHindiVariantLabel"></span><input id="shopNewHindiVariant" maxlength="160"></label><label class="account-field"><span id="shopCategoryLabel"></span><select id="shopNewCategory"><option>Seeds</option><option>Fertilizers</option><option>Equipment</option><option>Crop care</option><option>Other</option></select></label><label class="account-field"><span id="shopPriceLabel"></span><input id="shopNewPrice" type="number" min="0" step="0.01" required></label><label class="account-field"><span id="shopStockLabel"></span><select id="shopNewStock"><option value="available">Available</option><option value="out">Out of stock</option></select></label><button class="account-submit" id="shopAddProductButton" type="submit"></button><p class="account-status" id="shopProductStatus" role="status" aria-live="polite"></p></form></section>');
 
   function renderShopProducts() {
@@ -870,6 +871,36 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }
   });
 
+  document.querySelector('#shopClearClosedOrders').addEventListener('click', async function () {
+    const button = this;
+    const status = document.querySelector('#shopClearOrdersStatus');
+    status.textContent = '';
+    try {
+      const session = await restoreCustomerSession();
+      if (!session || !(await isShopAdmin(session))) return;
+      if (!window.confirm(text('confirmClearClosedOrders'))) return;
+      button.disabled = true;
+      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/rpc/clear_completed_cancelled_pickup_orders', {
+        method: 'POST',
+        headers: {
+          apikey: interestBackend.publishableKey,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': 'application/json'
+        },
+        body: '{}'
+      });
+      let deleted = 0;
+      try { deleted = Number(await response.json()) || 0; } catch (_) {}
+      if (!response.ok) throw new Error(text('loadFailed'));
+      status.textContent = text('clearedClosedOrders').replace('{count}', String(deleted));
+      await refreshPickupOrders();
+    } catch (error) {
+      status.textContent = error.message || text('loadFailed');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   const shopPickupOrders = document.querySelector('#shopPickupOrders');
   let activeOrderSwipe = null;
   function finishOrderSwipe(accept) {
@@ -923,6 +954,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     document.querySelector('#customerOrdersTitle').textContent = text('orders');
     document.querySelector('#shopOrdersTitle').textContent = text('shopOrders');
     document.querySelector('#shopOrdersIntro').textContent = text('shopIntro');
+    document.querySelector('#shopClearClosedOrders').textContent = text('clearClosedOrders');
     document.querySelector('#shopProductsTitle').textContent = text('productsTitle');
     document.querySelector('#shopAddProductTitle').textContent = text('addProduct');
     document.querySelector('#shopNameLabel').textContent = text('productName');
@@ -969,7 +1001,10 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     shopIntro: 'Swipe left to cancel. Swipe right to accept; it will be ready in one hour.',
     swipeLeft: 'Swipe left to cancel', swipeRight: 'Swipe right to accept',
     swipeHint: 'Swipe left to cancel, or right to accept. Accepted orders will be ready in one hour.',
-    accept: 'Accept', cancel: 'Cancel', acceptedReady: 'Accepted · ready at'
+    accept: 'Accept', cancel: 'Cancel', acceptedReady: 'Accepted · ready at',
+    clearClosedOrders: 'Clear collected & cancelled orders',
+    confirmClearClosedOrders: 'Clear all collected and cancelled orders? Pending, accepted, and ready orders will stay.',
+    clearedClosedOrders: 'Cleared {count} orders.'
   });
   Object.assign(labels.hi, {
     productsTitle: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0938\u0902\u092d\u093e\u0932\u0947\u0902',
@@ -1002,6 +1037,11 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     swipeHint: 'रद्द करने के लिए बाएँ स्वाइप करें, या स्वीकार करने के लिए दाएँ स्वाइप करें। स्वीकार किया गया ऑर्डर एक घंटे में तैयार होगा।',
     accept: 'स्वीकार', cancel: 'रद्द', acceptedReady: 'स्वीकार · तैयार होने का समय'
   });
+  Object.assign(labels.hi, {
+    clearClosedOrders: 'लिए गए और रद्द ऑर्डर हटाएँ',
+    confirmClearClosedOrders: 'क्या सभी लिए गए और रद्द ऑर्डर हटाएँ? लंबित, स्वीकार और तैयार ऑर्डर बने रहेंगे।',
+    clearedClosedOrders: '{count} ऑर्डर हटाए गए।'
+  });
   accountCopy.en.title = 'Shop owner access';
   accountCopy.en.intro = 'Enter the shop password to open owner tools.';
   accountCopy.hi.title = 'दुकान मालिक का प्रवेश';
@@ -1019,8 +1059,14 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     emailInput.value = email;
     emailInput.required = false;
     emailInput.closest('.account-field').hidden = true;
+    emailInput.closest('.account-field').style.display = 'none';
+    document.querySelector('#accountSignupFields').hidden = true;
+    document.querySelector('#accountSignupFields').style.display = 'none';
     document.querySelector('#accountSignedOut').hidden = false;
     document.querySelector('#accountProfile').hidden = true;
+    document.querySelector('#accountProfile .account-intro').style.display = 'none';
+    document.querySelector('#profileForm').style.display = 'none';
+    document.querySelector('#profileStatus').style.display = 'none';
     document.querySelector('#accountPassword').value = '';
     document.querySelector('#accountOverlay').style.display = 'grid';
     document.querySelector('#accountOverlay').setAttribute('aria-hidden', 'false');
