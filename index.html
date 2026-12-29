@@ -309,6 +309,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   const bottomNav = document.createElement('nav');
   bottomNav.className = 'pickup-bottom-nav';
   bottomNav.setAttribute('aria-label', 'Pickup navigation');
+  bottomNav.style.display = 'none';
   bottomNav.innerHTML = '<button class="pickup-bottom-button active" id="pickupCartToggle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span class="bottom-nav-label" id="pickupBottomCartLabel">Cart</span><span class="cart-badge" id="pickupCartBadge">0</span></button><button class="pickup-bottom-button" id="pickupOrdersToggle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h8"/></svg><span class="bottom-nav-label" id="pickupBottomOrdersLabel">My Orders</span></button>';
   const cartToggle = bottomNav.querySelector('#pickupCartToggle');
   const ordersToggle = bottomNav.querySelector('#pickupOrdersToggle');
@@ -949,7 +950,10 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   }
 
   document.querySelectorAll('.language-options button').forEach(function (button) {
-    button.addEventListener('click', function () { window.setTimeout(refreshPickupLabels, 0); });
+    button.addEventListener('click', function () {
+      bottomNav.style.display = 'grid';
+      window.setTimeout(refreshPickupLabels, 0);
+    });
   });
 
   Object.assign(labels.en, {
