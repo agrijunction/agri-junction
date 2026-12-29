@@ -226,8 +226,8 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }
   };
 
-  Object.assign(labels.en, { collected: 'Completed', markCollected: 'Mark as completed', savingCollected: 'Saving...' });
-  Object.assign(labels.hi, { markCollected: '\u092a\u093f\u0915\u0905\u092a \u092a\u0942\u0930\u093e \u0915\u0930\u0947\u0902', savingCollected: '\u0938\u0947\u0935 \u0939\u094b \u0930\u0939\u093e \u0939\u0948...' });
+  Object.assign(labels.en, { collected: 'Completed', markCollected: 'Completed', savingCollected: 'Saving...' });
+  Object.assign(labels.hi, { markCollected: '\u092a\u0942\u0930\u094d\u0923', savingCollected: '\u0938\u0947\u0935 \u0939\u094b \u0930\u0939\u093e \u0939\u0948...' });
   function text(key) {
     return (labels[lang] || labels.en)[key];
   }
