@@ -280,6 +280,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     '@media(max-width:560px){.cart-toggle{width:38px;justify-content:center;padding:0}.cart-toggle .cart-word{display:none}.pickup-dialog{padding:20px 16px;border-radius:19px}.pickup-dialog-head h2{font-size:22px}.pickup-line{padding:10px}.pickup-admin-controls{flex-direction:column}}'
   ].join('');
   style.textContent += '.shop-product-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.shop-product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.shop-product-head strong{display:block;font-size:12px}.shop-product-head small{display:block;margin-top:4px;color:var(--muted);font-size:10px}.shop-product-remove{border:0;background:transparent;color:#a34035;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.shop-product-controls{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:6px;align-items:end;margin-top:9px}.shop-product-controls label{display:grid;gap:4px;color:var(--muted);font-size:9px;font-weight:750}.shop-product-controls input{width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:12px}.shop-product-controls button{min-height:34px;padding:0 9px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-size:10px;font-weight:750;cursor:pointer}.shop-product-controls .shop-stock-toggle{background:#e9f2e5;color:#2b6439}#shopAddProductTitle{margin:20px 0 0;font-size:14px}html[data-theme="dark"] .shop-product-card{background:rgba(25,44,31,.72);border-color:#344b38}html[data-theme="dark"] .shop-product-controls input{background:#14251a;border-color:#304736;color:var(--ink)}html[data-theme="dark"] .shop-product-controls .shop-stock-toggle{background:#24432d;color:#c9ecc8}@media(max-width:420px){.shop-product-controls{grid-template-columns:1fr 1fr}.shop-product-controls label{grid-column:1/-1}}';
+  style.textContent += '.pickup-order-card[data-swipe-order]{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .16s ease,border-color .16s ease;cursor:grab}.pickup-order-card[data-swipe-order]::after{content:attr(data-swipe-label);position:absolute;right:10px;top:9px;padding:5px 8px;border-radius:99px;background:#e8f4e8;color:#28623a;font-size:10px;font-weight:800;opacity:0;pointer-events:none}.pickup-order-card[data-swipe-direction="left"]::after{right:auto;left:10px;background:#f9e9e6;color:#963b31}.pickup-order-card[data-swipe-direction]::after{opacity:1}.pickup-swipe-hint{margin-top:8px;color:var(--muted);font-size:10px}.pickup-swipe-hint strong{color:var(--green)}';
   document.head.appendChild(style);
 
   const nav = document.querySelector('.nav-actions');
@@ -477,18 +478,21 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       return '<li>' + escapeHtml(item.name) + ' × ' + Number(item.quantity || 0) + ' · ' + money(Number(item.unit_price || 0) * Number(item.quantity || 0)) + '</li>';
     }).join('');
     const date = new Date(order.created_at).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN');
-    const statusOptions = ['pending', 'accepted', 'ready', 'collected', 'cancelled'];
-    const controls = isAdmin ? '<div class="pickup-admin-controls"><select data-order-status="' + escapeHtml(order.id) + '">' + statusOptions.map(function (status) {
-      return '<option value="' + status + '"' + (order.status === status ? ' selected' : '') + '>' + escapeHtml(orderStatusLabel(status)) + '</option>';
-    }).join('') + '</select><button type="button" data-save-order="' + escapeHtml(order.id) + '">' + escapeHtml(text('saveStatus')) + '</button></div>' : '';
-    return '<article class="pickup-order-card"><div class="pickup-order-top"><strong>' + escapeHtml(text('order')) + ' #' + escapeHtml(order.order_number) + '</strong><span class="pickup-status">' + escapeHtml(orderStatusLabel(order.status)) + '</span></div>' +
+    const swipeable = isAdmin && order.status === 'pending';
+    let status = orderStatusLabel(order.status);
+    if (order.status === 'accepted' && order.accepted_at) {
+      const readyAt = new Date(new Date(order.accepted_at).getTime() + 60 * 60 * 1000);
+      status = text('acceptedReady') + ' ' + readyAt.toLocaleTimeString(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit' });
+    }
+    const swipeHint = swipeable ? '<div class="pickup-swipe-hint">' + escapeHtml(text('swipeLeft')) + ' · <strong>' + escapeHtml(text('swipeRight')) + '</strong></div>' : '';
+    return '<article class="pickup-order-card"' + (swipeable ? ' data-swipe-order="' + escapeHtml(order.id) + '" tabindex="0" aria-label="' + escapeHtml(text('swipeHint')) + '"' : '') + '><div class="pickup-order-top"><strong>' + escapeHtml(text('order')) + ' #' + escapeHtml(order.order_number) + '</strong><span class="pickup-status">' + escapeHtml(status) + '</span></div>' +
       (isAdmin ? '<div class="pickup-order-meta">' + escapeHtml(order.customer_name) + ' · ' + escapeHtml(order.customer_phone) + '</div>' : '') +
       '<ul class="pickup-order-items">' + itemText + '</ul><div class="pickup-order-meta">' + escapeHtml(date) + ' · ' + escapeHtml(text('total')) + ': ' + money(Number(order.estimated_total || 0)) + '</div>' +
-      (order.pickup_note ? '<div class="pickup-order-meta">' + escapeHtml(order.pickup_note) + '</div>' : '') + controls + '</article>';
+      (order.pickup_note ? '<div class="pickup-order-meta">' + escapeHtml(order.pickup_note) + '</div>' : '') + swipeHint + '</article>';
   }
 
   async function fetchPickupOrders(session) {
-    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?select=id,order_number,customer_id,customer_name,customer_phone,items,estimated_total,pickup_note,status,created_at&order=created_at.desc&limit=50';
+    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?select=id,order_number,customer_id,customer_name,customer_phone,items,estimated_total,pickup_note,status,accepted_at,created_at&order=created_at.desc&limit=50';
     const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey, Authorization: 'Bearer ' + session.access_token } });
     let data = [];
     try { data = await response.json(); } catch (_) {}
@@ -509,6 +513,33 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       '<p class="account-status">' + escapeHtml(text('noOrders')) + '</p>';
   }
 
+  let pickupOrderRefreshTimer = null;
+
+  async function saveSwipedOrder(orderId, status) {
+    const session = await restoreCustomerSession();
+    if (!session || !(await isShopAdmin(session))) return;
+    try {
+      const now = new Date().toISOString();
+      const update = { status: status, updated_at: now };
+      if (status === 'accepted') update.accepted_at = now;
+      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(orderId) + '&status=eq.pending', {
+        method: 'PATCH',
+        headers: {
+          apikey: interestBackend.publishableKey,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify(update)
+      });
+      if (!response.ok) throw new Error(text('loadFailed'));
+      await refreshPickupOrders();
+    } catch (error) {
+      window.alert(error.message || text('loadFailed'));
+      await refreshPickupOrders();
+    }
+  }
+
   async function refreshPickupOrders() {
     const customerList = document.querySelector('#customerPickupOrders');
     const ownerPanel = document.querySelector('#shopOrdersPanel');
@@ -516,7 +547,11 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     if (!customerList || !ownerPanel || !productsPanel) return;
     try {
       const session = await restoreCustomerSession();
-      if (!session) return;
+      if (!session) {
+        if (pickupOrderRefreshTimer) window.clearInterval(pickupOrderRefreshTimer);
+        pickupOrderRefreshTimer = null;
+        return;
+      }
       const profile = await loadCustomerProfile(session);
       if (profile && !document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
       if (profile && !document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
@@ -529,6 +564,10 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
         showOrdersIn(document.querySelector('#shopPickupOrders'), orders, true);
         await refreshShopCatalog();
         renderShopProducts();
+        if (!pickupOrderRefreshTimer) pickupOrderRefreshTimer = window.setInterval(refreshPickupOrders, 60000);
+      } else if (pickupOrderRefreshTimer) {
+        window.clearInterval(pickupOrderRefreshTimer);
+        pickupOrderRefreshTimer = null;
       }
     } catch (error) {
       customerList.innerHTML = '<p class="account-status">' + escapeHtml(error.message || text('loadFailed')) + '</p>';
@@ -693,30 +732,52 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }
   });
 
-  document.querySelector('#shopPickupOrders').addEventListener('click', async function (event) {
-    const button = event.target.closest('[data-save-order]');
-    if (!button) return;
-    const session = await restoreCustomerSession();
-    if (!session) return;
-    const statusSelect = document.querySelector('[data-order-status="' + button.dataset.saveOrder + '"]');
-    button.disabled = true;
-    try {
-      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(button.dataset.saveOrder), {
-        method: 'PATCH',
-        headers: {
-          apikey: interestBackend.publishableKey,
-          Authorization: 'Bearer ' + session.access_token,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal'
-        },
-        body: JSON.stringify({ status: statusSelect.value, updated_at: new Date().toISOString() })
-      });
-      if (!response.ok) throw new Error(text('loadFailed'));
-      await refreshPickupOrders();
-    } catch (error) {
-      window.alert(error.message || text('loadFailed'));
-      button.disabled = false;
-    }
+  const shopPickupOrders = document.querySelector('#shopPickupOrders');
+  let activeOrderSwipe = null;
+  function finishOrderSwipe(accept) {
+    if (!activeOrderSwipe) return;
+    const swipe = activeOrderSwipe;
+    activeOrderSwipe = null;
+    swipe.card.style.transform = '';
+    swipe.card.removeAttribute('data-swipe-direction');
+    swipe.card.removeAttribute('data-swipe-label');
+    if (accept) saveSwipedOrder(swipe.card.dataset.swipeOrder, swipe.dx > 0 ? 'accepted' : 'cancelled');
+  }
+  shopPickupOrders.addEventListener('pointerdown', function (event) {
+    const card = event.target.closest('[data-swipe-order]');
+    if (!card || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    activeOrderSwipe = { card: card, pointerId: event.pointerId, x: event.clientX, y: event.clientY, dx: 0 };
+    try { card.setPointerCapture(event.pointerId); } catch (_) {}
+  });
+  shopPickupOrders.addEventListener('pointermove', function (event) {
+    if (!activeOrderSwipe || activeOrderSwipe.pointerId !== event.pointerId) return;
+    const swipe = activeOrderSwipe;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    if (Math.abs(dy) > Math.abs(dx) + 12 && Math.abs(dy) > 18) { finishOrderSwipe(false); return; }
+    if (Math.abs(dx) < 8) return;
+    event.preventDefault();
+    swipe.dx = dx;
+    swipe.card.style.transform = 'translateX(' + Math.max(-105, Math.min(105, dx)) + 'px)';
+    swipe.card.dataset.swipeDirection = dx < 0 ? 'left' : 'right';
+    swipe.card.dataset.swipeLabel = dx < 0 ? text('cancel') : text('accept');
+  });
+  shopPickupOrders.addEventListener('pointerup', function (event) {
+    if (!activeOrderSwipe || activeOrderSwipe.pointerId !== event.pointerId) return;
+    const accepted = Math.abs(activeOrderSwipe.dx) >= 72;
+    finishOrderSwipe(accepted);
+  });
+  shopPickupOrders.addEventListener('pointercancel', function (event) {
+    if (activeOrderSwipe && activeOrderSwipe.pointerId === event.pointerId) finishOrderSwipe(false);
+  });
+  shopPickupOrders.addEventListener('keydown', function (event) {
+    const card = event.target.closest('[data-swipe-order]');
+    if (!card || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    saveSwipedOrder(card.dataset.swipeOrder, event.key === 'ArrowRight' ? 'accepted' : 'cancelled');
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && pickupOrderRefreshTimer) refreshPickupOrders();
   });
 
   function refreshPickupLabels() {
@@ -755,7 +816,11 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     savePrice: 'Save price', markAvailable: 'Mark available', markOut: 'Mark out of stock',
     removeProduct: 'Remove', productAdded: 'Product added.', productSaved: 'Product updated.',
     productRemoved: 'Product removed.', productError: 'Could not update products. Try again.',
-    confirmRemove: 'Remove this product from the shop?', noProducts: 'No products listed yet.'
+    confirmRemove: 'Remove this product from the shop?', noProducts: 'No products listed yet.',
+    shopIntro: 'Swipe left to cancel. Swipe right to accept; it will be ready in one hour.',
+    swipeLeft: 'Swipe left to cancel', swipeRight: 'Swipe right to accept',
+    swipeHint: 'Swipe left to cancel, or right to accept. Accepted orders will be ready in one hour.',
+    accept: 'Accept', cancel: 'Cancel', acceptedReady: 'Accepted · ready at'
   });
   Object.assign(labels.hi, {
     productsTitle: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0938\u0902\u092d\u093e\u0932\u0947\u0902',
@@ -780,6 +845,13 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     confirmRemove: '\u0915\u094d\u092f\u093e \u0907\u0938 \u0909\u0924\u094d\u092a\u093e\u0926 \u0915\u094b \u0926\u0941\u0915\u093e\u0928 \u0938\u0947 \u0939\u091f\u093e\u090f\u0901?',
     noProducts: '\u0905\u092d\u0940 \u0915\u094b\u0908 \u0909\u0924\u094d\u092a\u093e\u0926 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964',
     productStock: '\u0938\u094d\u091f\u0949\u0915 \u0938\u094d\u0925\u093f\u0924\u093f'
+  });
+  Object.assign(labels.hi, {
+    shopIntro: 'बाएँ स्वाइप करें: रद्द करें। दाएँ स्वाइप करें: स्वीकार करें; एक घंटे में तैयार होगा।',
+    swipeLeft: 'रद्द करने के लिए बाएँ स्वाइप करें',
+    swipeRight: 'स्वीकार करने के लिए दाएँ स्वाइप करें',
+    swipeHint: 'रद्द करने के लिए बाएँ स्वाइप करें, या स्वीकार करने के लिए दाएँ स्वाइप करें। स्वीकार किया गया ऑर्डर एक घंटे में तैयार होगा।',
+    accept: 'स्वीकार', cancel: 'रद्द', acceptedReady: 'स्वीकार · तैयार होने का समय'
   });
   accountCopy.en.title = 'Shop owner access';
   accountCopy.en.intro = 'Sign in to manage pickup requests.';
@@ -808,5 +880,4 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   refreshPickupLabels();
   refreshShopCatalog();
 })();
-
 </script></body></html>
