@@ -184,7 +184,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   const labels = {
     en: {
       cart: 'Pickup cart', openCart: 'Open pickup cart', close: 'Close cart',
-      intro: 'Review your items and request pickup at Agrijunction.',
+      intro: 'No account needed. Review your items and request pickup at Agrijunction.',
       empty: 'Your pickup cart is empty.', total: 'Estimated total',
       pickupOnly: 'Pickup from Agrijunction · Pay at the store',
       continue: 'Continue to pickup details', name: 'Name for pickup',
@@ -203,7 +203,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     },
     hi: {
       cart: 'पिकअप कार्ट', openCart: 'पिकअप कार्ट खोलें', close: 'कार्ट बंद करें',
-      intro: 'सामान देखें और Agrijunction से पिकअप का अनुरोध करें।',
+      intro: 'खाता बनाने की ज़रूरत नहीं। सामान चुनें और Agrijunction से पिकअप का अनुरोध करें।',
       empty: 'आपका पिकअप कार्ट खाली है।', total: 'अनुमानित कुल कीमत',
       pickupOnly: 'Agrijunction से पिकअप · भुगतान दुकान पर',
       continue: 'पिकअप विवरण भरें', name: 'पिकअप के लिए नाम',
@@ -411,16 +411,11 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     document.querySelector('#pickupMessage').textContent = '';
     try {
       const session = await restoreCustomerSession();
-      if (!session) {
-        document.querySelector('#pickupMessage').textContent = text('login');
-        closeCart();
-        openAccount();
-        document.querySelector('#accountStatus').textContent = text('login');
-        return;
+      if (session) {
+        const profile = await loadCustomerProfile(session);
+        if (!document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
+        if (!document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
       }
-      const profile = await loadCustomerProfile(session);
-      if (!document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
-      if (!document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
     } catch (_) {}
     document.querySelector('#pickupName').focus();
   });
@@ -432,8 +427,8 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     submit.disabled = true;
     submit.textContent = text('placing');
     try {
-      const session = await restoreCustomerSession();
-      if (!session) throw new Error(text('login'));
+      let session = null;
+      try { session = await restoreCustomerSession(); } catch (_) {}
       const lines = cartLines();
       if (!lines.length) throw new Error(text('empty'));
       const items = lines.map(function (line) {
@@ -445,13 +440,14 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
           unit_price: line.product.price
         };
       });
+      const requestHeaders = {
+        apikey: interestBackend.publishableKey,
+        'Content-Type': 'application/json'
+      };
+      if (session) requestHeaders.Authorization = 'Bearer ' + session.access_token;
       const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/rpc/create_pickup_order', {
         method: 'POST',
-        headers: {
-          apikey: interestBackend.publishableKey,
-          Authorization: 'Bearer ' + session.access_token,
-          'Content-Type': 'application/json'
-        },
+        headers: requestHeaders,
         body: JSON.stringify({
           p_items: items,
           p_customer_name: document.querySelector('#pickupName').value.trim(),
