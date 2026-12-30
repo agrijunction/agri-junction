@@ -26,8 +26,8 @@ html[data-theme="dark"]{color-scheme:dark;--ink:#e8f1e7;--muted:#b1c0b2;--green:
 .shop-order-actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.shop-download-orders,.shop-clear-orders{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.shop-download-orders{background:#246b3e;color:#fff;display:inline-flex;align-items:center;gap:9px}.shop-download-orders .download-icon{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.shop-download-orders:hover{background:#164b2b}.shop-clear-orders{background:#f1e8d9;color:#76501b}.shop-order-actions button:disabled{opacity:.55;cursor:wait}
 
 .shortcut-modal[hidden]{display:none!important}.shortcut-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#102b1dcc}.shortcut-modal-card{position:relative;width:min(410px,100%);padding:27px 23px 22px;border-radius:20px;background:#fff;color:#173522;text-align:center;box-shadow:0 24px 80px #0005}.shortcut-modal-close{position:absolute;right:12px;top:9px;border:0;background:transparent;color:#627365;font-size:27px;cursor:pointer}.shortcut-modal-icon{width:48px;height:48px;margin:0 auto 13px;border-radius:15px;display:grid;place-items:center;background:#edf5e9;color:#246b3e;font-size:27px;font-weight:700}.shortcut-modal-card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.5px}.shortcut-modal-card p{margin:0;color:#6d7f70;font-size:13px;line-height:1.5}.shortcut-modal-actions{display:flex;gap:9px;margin-top:21px}.shortcut-modal-actions button{flex:1;border:0;border-radius:10px;padding:12px 10px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.shortcut-modal-later{background:#edf1eb;color:#31513a}.shortcut-modal-confirm{background:#246b3e;color:#fff}
-/* Public storefront: owner controls live on the separate owner portal. */
-#shopOrdersPanel,#shopProductsPanel,#accountToggle,#accountModeToggle{display:none!important}
+/* Public storefront. Shop administration is handled on a separate management page. */
+
 </style>
 
 
@@ -118,7 +118,7 @@ html[data-theme="dark"] .nav{background:rgba(16,33,24,.74);border-color:rgba(194
 html[data-theme="dark"] .sample{background:rgba(48,43,24,.78);border-color:rgba(190,164,82,.28)}html[data-theme="dark"] .contact-icon,html[data-theme="dark"] .direction-icon{background:rgba(35,64,44,.8)}html[data-theme="dark"] .language-dialog{background:rgba(23,41,29,.86);border-color:rgba(194,222,194,.16)}
 @media(max-width:560px){.nav{background:rgba(249,251,246,.76)}.hero{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.contact-card,.direction-card,.shopfront,.card{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
 @media(prefers-reduced-transparency:reduce){.nav,.nav-note,.theme-toggle,.hero-location,.hero-instore,.hero-photo-tag,.sample,.contact-card,.direction-card,.shopfront,.card,.searchbox input,.tools select,.chip,.product-icon,.language-overlay,.language-dialog{backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(max-width:560px){.catalog-head{margin-bottom:21px;gap:9px}.tools{gap:11px;margin-bottom:18px}.filter-group .chips{gap:9px;padding-bottom:7px;margin-bottom:15px}.grid{gap:15px 11px}.card{padding:12px}}.contact-actions{flex:0 0 224px;display:grid;grid-template-columns:1fr 1fr;min-width:0;overflow:hidden;border-radius:10px;background:var(--green);box-shadow:0 5px 14px rgba(20,75,43,.16)}.contact-actions .contact-link{width:auto;min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px;border-radius:0;background:transparent;color:#fff;font-size:11px;white-space:normal;text-align:center}.contact-actions .contact-link:hover{background:rgba(0,0,0,.12)}.contact-actions .contact-link+.contact-link{border-left:1px solid rgba(255,255,255,.34)}.contact-actions .contact-link svg{width:19px;height:19px;flex:0 0 auto}.contact-actions .contact-link span{opacity:1;font-weight:750}.contact-actions .contact-link small{font-size:9px;line-height:1;opacity:.86;white-space:nowrap}@media(max-width:500px){.contact-actions{flex-basis:100%;width:100%}}.interest-row{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(128,151,128,.2)}.interest-button{flex:1;min-width:0;min-height:40px;padding:8px 10px;border:1px solid rgba(75,132,76,.26);border-radius:10px;background:rgba(237,246,233,.82);color:var(--green);font:inherit;font-size:12px;font-weight:750;cursor:pointer;text-align:center;transition:background .15s,transform .15s}.interest-button:hover:not(:disabled){background:rgba(220,239,214,.95);transform:translateY(-1px)}.interest-button:focus-visible{outline:3px solid rgba(64,128,70,.35);outline-offset:2px}.interest-button:disabled{cursor:default;opacity:.86}.interest-count-wrap{min-width:48px;display:grid;justify-items:center;gap:2px}.interest-count{font-size:16px;line-height:1;color:var(--green)}.interest-count-wrap small{font-size:8px;line-height:1.15;color:var(--muted);text-align:center}html[data-theme="dark"] .interest-button{background:rgba(38,64,43,.9);border-color:rgba(164,209,166,.25);color:#b7e1b8}html[data-theme="dark"] .interest-button:hover:not(:disabled){background:rgba(47,82,53,.96)}.account-toggle{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;border:1px solid #dfe8da;border-radius:11px;background:rgba(255,255,255,.56);color:var(--ink);font:inherit;font-size:11px;font-weight:750;cursor:pointer;box-shadow:0 4px 16px rgba(33,67,42,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.account-toggle svg{width:17px;height:17px}.account-toggle:hover{background:#eef5e9}.account-overlay{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:18px;background:rgba(13,38,24,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.account-dialog{position:relative;width:min(440px,100%);max-height:min(90vh,700px);overflow:auto;padding:28px;border:1px solid rgba(255,255,255,.76);border-radius:22px;background:rgba(250,252,248,.9);color:var(--ink);box-shadow:0 28px 90px rgba(4,28,13,.22),inset 0 1px rgba(255,255,255,.85);backdrop-filter:blur(26px) saturate(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.35)}.account-dialog h2{margin:0 32px 7px 0;font-size:25px;letter-spacing:-.8px}.account-close{position:absolute;top:17px;right:18px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.65);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}.account-intro{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.account-form{display:grid;gap:12px;margin-top:18px}.account-form>div{display:grid;gap:12px}.account-field{display:grid;gap:6px;color:var(--ink);font-size:12px;font-weight:700}.account-field input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.7);color:var(--ink);font:inherit;font-size:14px;outline:none}.account-password-wrap{position:relative;display:block}.account-password-wrap input{padding-right:46px}.password-visibility-toggle{position:absolute;top:50%;right:5px;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.password-visibility-toggle:hover{background:rgba(36,107,62,.08);color:var(--green)}.password-visibility-toggle:focus-visible{outline:2px solid var(--green);outline-offset:1px}.password-visibility-toggle svg{width:19px;height:19px}.password-visibility-toggle .eye-slash{display:none}.password-visibility-toggle[aria-pressed=true] .eye-slash{display:block}.account-field input:focus{border-color:#78a980;box-shadow:0 0 0 3px #246b3e12}.account-submit{min-height:44px;margin-top:3px;border:0;border-radius:11px;background:var(--green);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.account-submit:hover{background:var(--deep)}.account-submit:disabled{opacity:.6;cursor:wait}.account-switch{display:block;margin:13px auto 0;border:0;background:transparent;color:var(--green);font:inherit;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.account-status{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}.account-status:empty{display:none}html[data-theme="dark"] .account-toggle{background:rgba(25,44,31,.74);border-color:rgba(194,222,194,.14);color:var(--ink)}html[data-theme="dark"] .account-dialog{background:rgba(23,41,29,.92);border-color:rgba(194,222,194,.16)}html[data-theme="dark"] .account-close,html[data-theme="dark"] .account-field input{background:rgba(25,44,31,.8);border-color:#344b38;color:var(--ink)}@media(max-width:560px){.account-toggle{width:38px;padding:0}.account-toggle #accountLabel{display:none}.account-dialog{padding:24px 20px}}.recovery-overlay{z-index:30}.recovery-dialog{width:min(440px,100%)}.recovery-dialog h2{margin-bottom:7px}.recovery-dialog .account-form{margin-top:16px}.recovery-status{min-height:20px}
+@media(max-width:560px){.catalog-head{margin-bottom:21px;gap:9px}.tools{gap:11px;margin-bottom:18px}.filter-group .chips{gap:9px;padding-bottom:7px;margin-bottom:15px}.grid{gap:15px 11px}.card{padding:12px}}.contact-actions{flex:0 0 224px;display:grid;grid-template-columns:1fr 1fr;min-width:0;overflow:hidden;border-radius:10px;background:var(--green);box-shadow:0 5px 14px rgba(20,75,43,.16)}.contact-actions .contact-link{width:auto;min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px;border-radius:0;background:transparent;color:#fff;font-size:11px;white-space:normal;text-align:center}.contact-actions .contact-link:hover{background:rgba(0,0,0,.12)}.contact-actions .contact-link+.contact-link{border-left:1px solid rgba(255,255,255,.34)}.contact-actions .contact-link svg{width:19px;height:19px;flex:0 0 auto}.contact-actions .contact-link span{opacity:1;font-weight:750}.contact-actions .contact-link small{font-size:9px;line-height:1;opacity:.86;white-space:nowrap}@media(max-width:500px){.contact-actions{flex-basis:100%;width:100%}}.interest-row{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(128,151,128,.2)}.interest-button{flex:1;min-width:0;min-height:40px;padding:8px 10px;border:1px solid rgba(75,132,76,.26);border-radius:10px;background:rgba(237,246,233,.82);color:var(--green);font:inherit;font-size:12px;font-weight:750;cursor:pointer;text-align:center;transition:background .15s,transform .15s}.interest-button:hover:not(:disabled){background:rgba(220,239,214,.95);transform:translateY(-1px)}.interest-button:focus-visible{outline:3px solid rgba(64,128,70,.35);outline-offset:2px}.interest-button:disabled{cursor:default;opacity:.86}.interest-count-wrap{min-width:48px;display:grid;justify-items:center;gap:2px}.interest-count{font-size:16px;line-height:1;color:var(--green)}.interest-count-wrap small{font-size:8px;line-height:1.15;color:var(--muted);text-align:center}html[data-theme="dark"] .interest-button{background:rgba(38,64,43,.9);border-color:rgba(164,209,166,.25);color:#b7e1b8}html[data-theme="dark"] .interest-button:hover:not(:disabled){background:rgba(47,82,53,.96)}.account-toggle{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;border:1px solid #dfe8da;border-radius:11px;background:rgba(255,255,255,.56);color:var(--ink);font:inherit;font-size:11px;font-weight:750;cursor:pointer;box-shadow:0 4px 16px rgba(33,67,42,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.account-toggle svg{width:17px;height:17px}.account-toggle:hover{background:#eef5e9}.account-overlay{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:18px;background:rgba(13,38,24,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.account-dialog{position:relative;width:min(440px,100%);max-height:min(90vh,700px);overflow:auto;padding:28px;border:1px solid rgba(255,255,255,.76);border-radius:22px;background:rgba(250,252,248,.9);color:var(--ink);box-shadow:0 28px 90px rgba(4,28,13,.22),inset 0 1px rgba(255,255,255,.85);backdrop-filter:blur(26px) saturate(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.35)}.account-dialog h2{margin:0 32px 7px 0;font-size:25px;letter-spacing:-.8px}.account-close{position:absolute;top:17px;right:18px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.65);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}.account-intro{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.account-form{display:grid;gap:12px;margin-top:18px}.account-form>div{display:grid;gap:12px}.account-field{display:grid;gap:6px;color:var(--ink);font-size:12px;font-weight:700}.account-field input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.7);color:var(--ink);font:inherit;font-size:14px;outline:none}.account-password-wrap{position:relative;display:block}.account-password-wrap input{padding-right:46px}.password-visibility-toggle{position:absolute;top:50%;right:5px;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.password-visibility-toggle:hover{background:rgba(36,107,62,.08);color:var(--green)}.password-visibility-toggle:focus-visible{outline:2px solid var(--green);outline-offset:1px}.password-visibility-toggle svg{width:19px;height:19px}.password-visibility-toggle .eye-slash{display:none}.password-visibility-toggle[aria-pressed=true] .eye-slash{display:block}.account-field input:focus{border-color:#78a980;box-shadow:0 0 0 3px #246b3e12}.account-submit{min-height:44px;margin-top:3px;border:0;border-radius:11px;background:var(--green);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.account-submit:hover{background:var(--deep)}.account-submit:disabled{opacity:.6;cursor:wait}.account-switch{display:block;margin:13px auto 0;border:0;background:transparent;color:var(--green);font:inherit;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.account-status{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}.account-status:empty{display:none}html[data-theme="dark"] .account-toggle{background:rgba(25,44,31,.74);border-color:rgba(194,222,194,.14);color:var(--ink)}html[data-theme="dark"] .account-dialog{background:rgba(23,41,29,.92);border-color:rgba(194,222,194,.16)}html[data-theme="dark"] .account-close,html[data-theme="dark"] .account-field input{background:rgba(25,44,31,.8);border-color:#344b38;color:var(--ink)}@media(max-width:560px){.account-toggle{width:38px;padding:0}.account-toggle #accountLabel{display:none}.account-dialog{padding:24px 20px}}
 /* Add-to-home-screen shortcut prompt */
 .shortcut-strip{display:flex!important;align-items:center;justify-content:space-between;gap:14px;margin:12px auto 0;padding:11px 15px;min-height:62px;position:relative;z-index:5;visibility:visible;border:1px solid #dce8d8;border-radius:13px;background:#fff;box-shadow:0 3px 12px #17352208}
 .shortcut-copy{display:flex;align-items:center;gap:10px;min-width:0}
@@ -132,7 +132,7 @@ html[data-theme="dark"] .sample{background:rgba(48,43,24,.78);border-color:rgba(
 <body>
 <div class="welcome-splash" id="welcomeSplash" aria-label="Namaste"><div class="welcome-inner"><span class="welcome-hands"><img src="namaste-hands.png" alt=""></span><svg class="welcome-word" viewBox="0 0 320 72" role="img" aria-label="Namaste"><text x="160" y="55" text-anchor="middle">Namaste</text><text class="namaste-fill" x="160" y="55" text-anchor="middle">Namaste</text></svg></div></div>
 <div class="language-overlay" id="languageOverlay" role="dialog" aria-modal="true" aria-labelledby="languageTitle"><div class="language-dialog"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 14C6 14 4 10 4 5c5 0 9 2 9 7"/><path d="M12 17c0-5 3-8 8-8 0 5-2 8-8 8"/></svg></span><h2 id="languageTitle">Choose your language</h2><p>Select a language to view Agrijunction.</p><div class="language-options"><button type="button" data-lang="en">English<small>Continue in English</small></button><button type="button" data-lang="hi">हिन्दी<small>हिन्दी में देखें</small></button></div></div></div>
-<div class="account-overlay" id="accountOverlay" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true" style="display:none"><section class="account-dialog"><button class="account-close" id="accountClose" type="button" aria-label="Close account">×</button><h2 id="accountTitle">Customer account</h2><section id="accountSignedOut"><p class="account-intro" id="accountIntro">Sign in or create an account.</p><form class="account-form" id="accountForm"><div id="accountSignupFields" hidden><label class="account-field"><span id="accountNameLabel">Full name</span><input id="accountName" type="text" autocomplete="name" maxlength="120"></label><label class="account-field"><span id="accountPhoneLabel">Phone number</span><input id="accountPhone" type="tel" autocomplete="tel" maxlength="30"></label></div><label class="account-field"><span id="accountEmailLabel">Email</span><input id="accountEmailInput" type="email" autocomplete="email" required maxlength="254"></label><label class="account-field"><span id="accountPasswordLabel">Password</span><span class="account-password-wrap"><input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button class="password-visibility-toggle" id="togglePasswordVisibility" type="button" aria-label="Show password" title="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></span></label><button class="account-submit" id="accountSubmit" type="submit">Sign in</button></form><button class="account-switch" id="ownerForgotPassword" type="button">Forgot password?</button><button class="account-switch" id="accountModeToggle" type="button">New here? Create an account</button><p class="account-status" id="accountStatus" role="status" aria-live="polite"></p></section><section id="accountProfile" hidden><p class="account-intro"><span id="accountSignedInLabel">Signed in as</span> <strong id="accountEmailDisplay"></strong></p><form class="account-form" id="profileForm"><label class="account-field"><span id="profileNameLabel">Full name</span><input id="profileName" type="text" autocomplete="name" maxlength="120" required></label><label class="account-field"><span id="profilePhoneLabel">Phone number</span><input id="profilePhone" type="tel" autocomplete="tel" maxlength="30"></label><button class="account-submit" id="profileSave" type="submit">Save profile</button></form><p class="account-status" id="profileStatus" role="status" aria-live="polite"></p><button class="account-switch" id="accountSignOut" type="button">Sign out</button></section></section></div><div class="account-overlay recovery-overlay" id="recoveryOverlay" role="dialog" aria-modal="true" aria-labelledby="recoveryTitle" aria-hidden="true" style="display:none"><section class="account-dialog recovery-dialog"><button class="account-close" id="recoveryClose" type="button" aria-label="Close password reset">×</button><h2 id="recoveryTitle">Set a new password</h2><p class="account-intro" id="recoveryIntro">Choose a new password for the shop owner account.</p><form class="account-form" id="recoveryForm"><label class="account-field"><span id="newPasswordLabel">New password</span><span class="account-password-wrap"><input id="newOwnerPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><button class="password-visibility-toggle" id="toggleNewOwnerPassword" type="button" aria-label="Show password" title="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></span></label><label class="account-field"><span id="confirmPasswordLabel">Confirm new password</span><span class="account-password-wrap"><input id="confirmOwnerPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><button class="password-visibility-toggle" id="toggleConfirmOwnerPassword" type="button" aria-label="Show password" title="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></span></label><button class="account-submit" id="recoverySubmit" type="submit">Save new password</button></form><p class="account-status recovery-status" id="recoveryStatus" role="status" aria-live="polite"></p></section></div><header class="shell nav"><a class="brand" href="#top" aria-label="Agrijunction home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 14C6 14 4 10 4 5c5 0 9 2 9 7"/><path d="M12 17c0-5 3-8 8-8 0 5-2 8-8 8"/></svg></span><span class="brand-name">Agri<em>junction</em></span></a><div class="nav-actions"><div class="nav-note"><span class="dot"></span> In-store purchases</div><button class="account-toggle" id="accountToggle" type="button" aria-label="Open customer account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.3 3.2-5 7-5s6.2 1.7 7 5"/></svg><span id="accountLabel">Account</span></button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☾</span><span id="themeLabel">Dark theme</span></button></div></header>
+<div class="account-overlay" id="accountOverlay" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true" style="display:none"><section class="account-dialog"><button class="account-close" id="accountClose" type="button" aria-label="Close account">×</button><h2 id="accountTitle">Customer account</h2><section id="accountSignedOut"><p class="account-intro" id="accountIntro">Sign in or create an account.</p><form class="account-form" id="accountForm"><div id="accountSignupFields" hidden><label class="account-field"><span id="accountNameLabel">Full name</span><input id="accountName" type="text" autocomplete="name" maxlength="120"></label><label class="account-field"><span id="accountPhoneLabel">Phone number</span><input id="accountPhone" type="tel" autocomplete="tel" maxlength="30"></label></div><label class="account-field"><span id="accountEmailLabel">Email</span><input id="accountEmailInput" type="email" autocomplete="email" required maxlength="254"></label><label class="account-field"><span id="accountPasswordLabel">Password</span><span class="account-password-wrap"><input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button class="password-visibility-toggle" id="togglePasswordVisibility" type="button" aria-label="Show password" title="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></span></label><button class="account-submit" id="accountSubmit" type="submit">Sign in</button></form><button class="account-switch" id="accountModeToggle" type="button">New here? Create an account</button><p class="account-status" id="accountStatus" role="status" aria-live="polite"></p></section><section id="accountProfile" hidden><p class="account-intro"><span id="accountSignedInLabel">Signed in as</span> <strong id="accountEmailDisplay"></strong></p><form class="account-form" id="profileForm"><label class="account-field"><span id="profileNameLabel">Full name</span><input id="profileName" type="text" autocomplete="name" maxlength="120" required></label><label class="account-field"><span id="profilePhoneLabel">Phone number</span><input id="profilePhone" type="tel" autocomplete="tel" maxlength="30"></label><button class="account-submit" id="profileSave" type="submit">Save profile</button></form><p class="account-status" id="profileStatus" role="status" aria-live="polite"></p><button class="account-switch" id="accountSignOut" type="button">Sign out</button></section></section></div><header class="shell nav"><a class="brand" href="#top" aria-label="Agrijunction home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 14C6 14 4 10 4 5c5 0 9 2 9 7"/><path d="M12 17c0-5 3-8 8-8 0 5-2 8-8 8"/></svg></span><span class="brand-name">Agri<em>junction</em></span></a><div class="nav-actions"><div class="nav-note"><span class="dot"></span> In-store purchases</div><button class="account-toggle" id="accountToggle" type="button" aria-label="Open customer account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.3 3.2-5 7-5s6.2 1.7 7 5"/></svg><span id="accountLabel">Account</span></button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☾</span><span id="themeLabel">Dark theme</span></button></div></header>
 <section class="shell shortcut-strip" id="shortcutStrip" aria-label="Add Agrijunction to home screen" style="display:flex!important;visibility:visible!important;"><div class="shortcut-copy"><span class="shortcut-icon" aria-hidden="true">＋</span><div><strong>Make a shortcut</strong><small>Add Agrijunction to your home screen for quick access.</small></div></div><button class="shortcut-button" id="addShortcutButton" type="button">Add to Home Screen</button></section>
 <div class="shortcut-modal" id="shortcutModal" hidden role="dialog" aria-modal="true" aria-labelledby="shortcutModalTitle">
   <div class="shortcut-modal-card">
@@ -336,10 +336,10 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     'html[data-theme="dark"] .cart-toggle{background:rgba(25,44,31,.78);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-dialog{background:rgba(23,41,29,.97);border-color:rgba(194,222,194,.18)}html[data-theme="dark"] .pickup-close,html[data-theme="dark"] .pickup-line,html[data-theme="dark"] .pickup-order-card{background:rgba(25,44,31,.72);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-only-note{background:#203a28;border-color:#355a3b;color:#cae9c6}html[data-theme="dark"] .pickup-checkout input,html[data-theme="dark"] .pickup-checkout textarea,html[data-theme="dark"] .pickup-admin-controls select{background:#14251a;border-color:#304736;color:var(--ink)}',
     '@media(max-width:560px){.cart-toggle{width:38px;justify-content:center;padding:0}.cart-toggle .cart-word{display:none}.pickup-dialog{padding:20px 16px;border-radius:19px}.pickup-dialog-head h2{font-size:22px}.pickup-line{padding:10px}.pickup-admin-controls{flex-direction:column}}'
   ].join('');
-  style.textContent += '.shop-product-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.shop-product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.shop-product-head strong{display:block;font-size:12px}.shop-product-head small{display:block;margin-top:4px;color:var(--muted);font-size:10px}.shop-product-remove{border:0;background:transparent;color:#a34035;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.shop-product-controls{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:6px;align-items:end;margin-top:9px}.shop-product-controls label{display:grid;gap:4px;color:var(--muted);font-size:9px;font-weight:750}.shop-product-controls input{width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:12px}.shop-product-controls button{min-height:34px;padding:0 9px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-size:10px;font-weight:750;cursor:pointer}.shop-product-controls .shop-stock-toggle{background:#e9f2e5;color:#2b6439}#shopAddProductTitle{margin:20px 0 0;font-size:14px}html[data-theme="dark"] .shop-product-card{background:rgba(25,44,31,.72);border-color:#344b38}html[data-theme="dark"] .shop-product-controls input{background:#14251a;border-color:#304736;color:var(--ink)}html[data-theme="dark"] .shop-product-controls .shop-stock-toggle{background:#24432d;color:#c9ecc8}@media(max-width:420px){.shop-product-controls{grid-template-columns:1fr 1fr}.shop-product-controls label{grid-column:1/-1}}';
-  style.textContent += '.pickup-order-card[data-swipe-order]{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .16s ease,border-color .16s ease;cursor:grab}.pickup-order-card[data-swipe-order]::after{content:attr(data-swipe-label);position:absolute;right:10px;top:9px;padding:5px 8px;border-radius:99px;background:#e8f4e8;color:#28623a;font-size:10px;font-weight:800;opacity:0;pointer-events:none}.pickup-order-card[data-swipe-direction="left"]::after{right:auto;left:10px;background:#f9e9e6;color:#963b31}.pickup-order-card[data-swipe-direction]::after{opacity:1}.pickup-swipe-hint{margin-top:8px;color:var(--muted);font-size:10px}.pickup-swipe-hint strong{color:var(--green)}';
+  
+  
   style.textContent += 'body{padding-bottom:82px}.pickup-bottom-nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(360px,calc(100vw - 28px));padding:6px;border:1px solid #ffffffb8;border-radius:18px;background:rgba(250,252,248,.9);box-shadow:0 8px 35px #163a2540;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.pickup-bottom-button{min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.pickup-bottom-button svg{width:19px;height:19px}.pickup-bottom-button.active{background:var(--green);color:#fff}.pickup-bottom-button .cart-badge{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#246b3e18;color:var(--green);font-size:10px}.pickup-bottom-button.active .cart-badge{background:#ffffff35;color:#fff}.pickup-overlay{padding:14px 14px calc(88px + env(safe-area-inset-bottom))}.pickup-dialog{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);touch-action:pan-y;transition:transform .16s ease}.pickup-page[hidden]{display:none!important}html[data-theme="dark"] .pickup-bottom-nav{background:rgba(18,36,24,.94);border-color:#426247}html[data-theme="dark"] .pickup-bottom-button{color:#b8c7b8}html[data-theme="dark"] .pickup-bottom-button.active{background:var(--green);color:#102117}html[data-theme="dark"] .pickup-bottom-button.active .cart-badge{color:#102117}@media(min-width:700px){.pickup-bottom-nav{bottom:20px}}';
-  style.textContent += '.account-field[hidden],#accountSignupFields[hidden],#accountSignedOut[hidden],#accountProfile[hidden]{display:none!important}.shop-clear-orders{min-height:36px;margin:8px 0;padding:0 11px;border:1px solid #dfb7ad;border-radius:9px;background:#fff6f3;color:#98483b;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.shop-clear-orders:disabled{opacity:.6;cursor:wait}.shop-clear-status{margin:4px 0 8px}html[data-theme="dark"] .shop-clear-orders{background:#3b2623;border-color:#67403a;color:#f0b8ab}';
+  
   style.textContent += '.account-switch[hidden]{display:none!important}';
   document.head.appendChild(style);
 
@@ -594,23 +594,12 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     return text(keys[status] || 'pending');
   }
 
-  function orderCard(order, isAdmin) {
+  function orderCard(order) {
     const lines = Array.isArray(order.items) ? order.items : [];
-    const itemText = lines.map(function (item) {
-      return '<li>' + escapeHtml(item.name) + ' × ' + Number(item.quantity || 0) + ' · ' + money(Number(item.unit_price || 0) * Number(item.quantity || 0)) + '</li>';
-    }).join('');
+    const itemText = lines.map(function (item) { return '<li>' + escapeHtml(item.name) + ' × ' + Number(item.quantity || 0) + ' · ' + money(Number(item.unit_price || 0) * Number(item.quantity || 0)) + '</li>'; }).join('');
     const date = new Date(order.created_at).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN');
-    const swipeable = isAdmin && order.status === 'pending';
-    const status = orderStatusLabel(order.status);
-    const swipeHint = swipeable ? '<div class="pickup-swipe-hint">' + escapeHtml(text('swipeLeft')) + ' · <strong>' + escapeHtml(text('swipeRight')) + '</strong></div>' : '';
-    const collectAction = isAdmin && (order.status === 'accepted' || order.status === 'ready') ? '<button type="button" class="pickup-complete-button" data-complete-order="' + escapeHtml(order.id) + '">' + escapeHtml(text('markCollected')) + '</button>' : '';
-    return '<article class="pickup-order-card"' + (swipeable ? ' data-swipe-order="' + escapeHtml(order.id) + '" tabindex="0" aria-label="' + escapeHtml(text('swipeHint')) + '"' : '') + '><div class="pickup-order-top"><strong>' + escapeHtml(text('order')) + ' #' + escapeHtml(order.order_number) + '</strong><span class="pickup-status">' + escapeHtml(status) + '</span></div>' +
-      (isAdmin ? '<div class="pickup-order-meta">' + escapeHtml(order.customer_name) + ' · ' + escapeHtml(order.customer_phone) + '</div>' : '') +
-      (order.status === 'accepted' ? '<div class="pickup-order-meta pickup-accepted-instruction"><strong>' + escapeHtml(text('acceptedPickup')) + '</strong></div>' : '') +
-      '<ul class="pickup-order-items">' + itemText + '</ul><div class="pickup-order-meta">' + escapeHtml(date) + ' · ' + escapeHtml(text('total')) + ': ' + money(Number(order.estimated_total || 0)) + '</div>' +
-      (order.pickup_note ? '<div class="pickup-order-meta">' + escapeHtml(order.pickup_note) + '</div>' : '') + swipeHint + collectAction + '</article>';
+    return '<article class="pickup-order-card"><div class="pickup-order-top"><strong>' + escapeHtml(text('order')) + ' #' + escapeHtml(order.order_number) + '</strong><span class="pickup-status">' + escapeHtml(orderStatusLabel(order.status)) + '</span></div>' + (order.status === 'accepted' ? '<div class="pickup-order-meta pickup-accepted-instruction"><strong>' + escapeHtml(text('acceptedPickup')) + '</strong></div>' : '') + '<ul class="pickup-order-items">' + itemText + '</ul><div class="pickup-order-meta">' + escapeHtml(date) + ' · ' + escapeHtml(text('total')) + ': ' + money(Number(order.estimated_total || 0)) + '</div>' + (order.pickup_note ? '<div class="pickup-order-meta">' + escapeHtml(order.pickup_note) + '</div>' : '') + '</article>';
   }
-
   async function refreshTrackedOrders() {
     const empty = document.querySelector('#pickupOrdersEmpty');
     const list = document.querySelector('#pickupCustomerOrderList');
@@ -647,134 +636,6 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }
   }
 
-  async function fetchPickupOrders(session) {
-    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?select=id,order_number,customer_id,customer_name,customer_phone,items,estimated_total,pickup_note,status,accepted_at,created_at&order=created_at.desc&limit=50';
-    const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey, Authorization: 'Bearer ' + session.access_token } });
-    let data = [];
-    try { data = await response.json(); } catch (_) {}
-    if (!response.ok) throw new Error(data.message || data.details || text('loadFailed'));
-    return data;
-  }
-
-  async function isShopAdmin(session) {
-    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/shop_admins?select=user_id&user_id=eq.' + encodeURIComponent(session.user.id);
-    const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey, Authorization: 'Bearer ' + session.access_token } });
-    if (!response.ok) return false;
-    const rows = await response.json();
-    return rows.length > 0;
-  }
-
-  function showOrdersIn(node, orders, admin) {
-    node.innerHTML = orders.length ? orders.map(function (order) { return orderCard(order, admin); }).join('') :
-      '<p class="account-status">' + escapeHtml(text('noOrders')) + '</p>';
-  }
-
-  let pickupOrderRefreshTimer = null;
-
-
-  async function saveSwipedOrder(orderId, status) {
-    const session = await restoreCustomerSession();
-    if (!session || !(await isShopAdmin(session))) return;
-    try {
-      const now = new Date().toISOString();
-      const update = { status: status, updated_at: now };
-      if (status === 'accepted') update.accepted_at = now;
-      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(orderId) + '&status=eq.pending', {
-        method: 'PATCH',
-        headers: {
-          apikey: interestBackend.publishableKey,
-          Authorization: 'Bearer ' + session.access_token,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal'
-        },
-        body: JSON.stringify(update)
-      });
-      if (!response.ok) throw new Error(text('loadFailed'));
-      await refreshPickupOrders();
-    } catch (error) {
-      window.alert(error.message || text('loadFailed'));
-      await refreshPickupOrders();
-    }
-  }
-
-  async function markOrderCollected(orderId, button) {
-    const originalText = button.textContent;
-    button.disabled = true;
-    button.textContent = text('savingCollected');
-    try {
-      const session = await restoreCustomerSession();
-      if (!session || !(await isShopAdmin(session))) return;
-      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(orderId) + '&status=in.(accepted,ready)', {
-        method: 'PATCH',
-        headers: {
-          apikey: interestBackend.publishableKey,
-          Authorization: 'Bearer ' + session.access_token,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal'
-        },
-        body: JSON.stringify({ status: 'collected', updated_at: new Date().toISOString() })
-      });
-      if (!response.ok) throw new Error(text('loadFailed'));
-      await refreshPickupOrders();
-    } catch (error) {
-      window.alert(error.message || text('loadFailed'));
-      await refreshPickupOrders();
-    } finally {
-      if (button.isConnected) {
-        button.disabled = false;
-        button.textContent = originalText;
-      }
-    }
-  }
-
-  async function refreshPickupOrders() {
-    const ownerPanel = document.querySelector('#shopOrdersPanel');
-    const productsPanel = document.querySelector('#shopProductsPanel');
-    if (!ownerPanel || !productsPanel) return;
-    try {
-      const session = await restoreCustomerSession();
-      if (!session) {
-        if (pickupOrderRefreshTimer) window.clearInterval(pickupOrderRefreshTimer);
-        pickupOrderRefreshTimer = null;
-        return;
-      }
-      const profile = await loadCustomerProfile(session);
-      if (profile && !document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
-      if (profile && !document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
-      const admin = await isShopAdmin(session);
-      const orders = await fetchPickupOrders(session);
-      ownerPanel.hidden = !admin;
-      productsPanel.hidden = !admin;
-      if (admin) {
-        showOrdersIn(document.querySelector('#shopPickupOrders'), orders, true);
-        await refreshShopCatalog();
-        renderShopProducts();
-        if (!pickupOrderRefreshTimer) pickupOrderRefreshTimer = window.setInterval(refreshPickupOrders, 60000);
-      } else if (pickupOrderRefreshTimer) {
-        window.clearInterval(pickupOrderRefreshTimer);
-        pickupOrderRefreshTimer = null;
-      }
-    } catch (error) {
-      ownerPanel.hidden = true;
-      productsPanel.hidden = true;
-    }
-  }
-
-  document.querySelector('#accountToggle').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
-  document.querySelector('#accountSignOut').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
-  document.querySelector('#profileStatus').insertAdjacentHTML('afterend',
-    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="shop-order-actions"><button type="button" class="shop-download-orders" id="shopDownloadClosedOrders"><svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span></span></button><button type="button" class="shop-clear-orders" id="shopClearClosedOrders"></button></div><p class="account-status shop-clear-status" id="shopClearOrdersStatus" role="status" aria-live="polite"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
-    '<section class="pickup-account-section" id="shopProductsPanel" hidden><h3 id="shopProductsTitle"></h3><div class="pickup-order-list" id="shopProductList"></div><h4 id="shopAddProductTitle"></h4><form class="account-form" id="shopAddProductForm"><label class="account-field"><span id="shopNameLabel"></span><input id="shopNewName" maxlength="120" required></label><label class="account-field"><span id="shopHindiNameLabel"></span><input id="shopNewHindiName" maxlength="120"></label><label class="account-field"><span id="shopVariantLabel"></span><input id="shopNewVariant" maxlength="160" required></label><label class="account-field"><span id="shopPrimaryUnitLabel"></span><input id="shopNewPrimaryUnit" maxlength="40" placeholder="e.g. kg, litre, packet" required></label><label class="account-field"><span id="shopSecondaryUnitLabel"></span><input id="shopNewSecondaryUnit" maxlength="40" placeholder="e.g. bag, box (optional)"></label><label class="account-field"><span id="shopHindiVariantLabel"></span><input id="shopNewHindiVariant" maxlength="160"></label><label class="account-field"><span id="shopCategoryLabel"></span><select id="shopNewCategory"><option>Seeds</option><option>Fertilizers</option><option>Equipment</option><option>Crop care</option><option>Other</option></select></label><label class="account-field"><span id="shopPriceLabel"></span><input id="shopNewPrice" type="number" min="0" step="0.01" required></label><label class="account-field"><span id="shopStockLabel"></span><select id="shopNewStock"><option value="available">Available</option><option value="out">Out of stock</option></select></label><button class="account-submit" id="shopAddProductButton" type="submit"></button><p class="account-status" id="shopProductStatus" role="status" aria-live="polite"></p></form></section>');
-
-  function renderShopProducts() {
-    const list = document.querySelector('#shopProductList');
-    if (!list) return;
-    list.innerHTML = products.map(function (product) {
-      const inStock = product.qty > 0;
-      return '<article class="shop-product-card"><div class="shop-product-head"><div><strong>' + escapeHtml(lang === 'hi' ? (product.hi || product.name) : product.name) + '</strong><small>' + escapeHtml(product.category) + ' · ' + (inStock ? escapeHtml(text('available')) : escapeHtml(text('outOfStock'))) + '</small></div><button type="button" class="shop-product-remove" data-product-remove="' + escapeHtml(productId(product)) + '">' + escapeHtml(text('removeProduct')) + '</button></div><div class="shop-product-controls"><label>' + escapeHtml(text('productPrice')) + '<input type="number" min="0" step="0.01" value="' + Number(product.price).toFixed(2) + '" data-product-price="' + escapeHtml(productId(product)) + '"></label><button type="button" data-price-save="' + escapeHtml(productId(product)) + '">' + escapeHtml(text('savePrice')) + '</button><label>' + escapeHtml(text('productQty')) + '<input type="number" min="0" step="1" value="' + Number(product.qty) + '" data-product-qty="' + escapeHtml(productId(product)) + '"></label><button type="button" data-stock-save="' + escapeHtml(productId(product)) + '">' + escapeHtml(text('saveStock')) + '</button><button type="button" class="shop-stock-toggle" data-stock-toggle="' + escapeHtml(productId(product)) + '">' + escapeHtml(inStock ? text('markOut') : text('markAvailable')) + '</button></div></article>';
-    }).join('') || '<p class="account-status">' + escapeHtml(text('noProducts')) + '</p>';
-  }
-
   async function refreshShopCatalog() {
     try {
       const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/shop_products?select=id,name,hi_name,variant,hi_variant,primary_unit,secondary_unit,category,price,qty,icon,wash,interest_id,interest_cycle&active=eq.true&order=sort_order.asc,name.asc';
@@ -802,515 +663,25 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       })));
       setChips();
       saveCart();
-      renderShopProducts();
+      render();
+      enhanceProductCards();
       return true;
     } catch (_) {
       return false;
     }
   }
 
-  async function shopProductRequest(path, method, body, session) {
-    const headers = {
-      apikey: interestBackend.publishableKey,
-      Authorization: 'Bearer ' + session.access_token,
-      'Content-Type': 'application/json',
-      Prefer: method === 'POST' ? 'return=representation' : 'return=minimal'
-    };
-    const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/' + path, {
-      method: method,
-      headers: headers,
-      ...(body === undefined ? {} : { body: JSON.stringify(body) })
-    });
-    let data = null;
-    try { data = await response.json(); } catch (_) {}
-    if (!response.ok) throw new Error(data && (data.message || data.details) || text('productError'));
-    return data;
-  }
-
-  function newProductId(name) {
-    const slug = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'product';
-    return slug + '-' + Math.random().toString(36).slice(2, 8);
-  }
-
-  document.querySelector('#shopProductList').addEventListener('click', async function (event) {
-    const removeButton = event.target.closest('[data-product-remove]');
-    const priceButton = event.target.closest('[data-price-save]');
-    const stockSaveButton = event.target.closest('[data-stock-save]');
-    const stockButton = event.target.closest('[data-stock-toggle]');
-    if (!removeButton && !priceButton && !stockSaveButton && !stockButton) return;
-    const session = await restoreCustomerSession();
-    if (!session || !(await isShopAdmin(session))) return;
-    const id = removeButton ? removeButton.dataset.productRemove : priceButton ? priceButton.dataset.priceSave : stockSaveButton ? stockSaveButton.dataset.stockSave : stockButton.dataset.stockToggle;
-    const status = document.querySelector('#shopProductStatus');
-    status.textContent = '';
-    try {
-      if (removeButton) {
-        if (!window.confirm(text('confirmRemove'))) return;
-        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'DELETE', undefined, session);
-        status.textContent = text('productRemoved');
-      } else if (priceButton) {
-        const priceInput = document.querySelector('[data-product-price="' + id + '"]');
-        const price = Number(priceInput.value);
-        if (!Number.isFinite(price) || price < 0) throw new Error(text('productError'));
-        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'PATCH', { price: price, updated_at: new Date().toISOString() }, session);
-        status.textContent = text('productSaved');
-      } else if (stockSaveButton) {
-        const product = products.find(function (item) { return productId(item) === id; });
-        const quantity = Number(document.querySelector('[data-product-qty="' + id + '"]').value);
-        if (!product || !Number.isInteger(quantity) || quantity < 0 || quantity > 1000000) throw new Error(text('productError'));
-        const update = { qty: quantity, updated_at: new Date().toISOString() };
-        if (product.qty === 0 && quantity > 0) update.interest_cycle = (product.interestCycle || 1) + 1;
-        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'PATCH', update, session);
-        status.textContent = text('productSaved');
-      } else {
-        const product = products.find(function (item) { return productId(item) === id; });
-        if (!product) throw new Error(text('productError'));
-        const update = product.qty > 0
-          ? { qty: 0, updated_at: new Date().toISOString() }
-          : { qty: 1, interest_cycle: (product.interestCycle || 1) + 1, updated_at: new Date().toISOString() };
-        await shopProductRequest('shop_products?id=eq.' + encodeURIComponent(id), 'PATCH', update, session);
-        status.textContent = text('productSaved');
-      }
-      await refreshShopCatalog();
-    } catch (error) {
-      status.textContent = error.message || text('productError');
-    }
-  });
-
-  document.querySelector('#shopAddProductForm').addEventListener('submit', async function (event) {
-    event.preventDefault();
-    const button = document.querySelector('#shopAddProductButton');
-    const status = document.querySelector('#shopProductStatus');
-    status.textContent = '';
-    button.disabled = true;
-    try {
-      const session = await restoreCustomerSession();
-      if (!session || !(await isShopAdmin(session))) throw new Error(text('productError'));
-      const name = document.querySelector('#shopNewName').value.trim();
-      const price = Number(document.querySelector('#shopNewPrice').value);
-      if (!name || !Number.isFinite(price) || price < 0) throw new Error(text('productError'));
-      const id = newProductId(name);
-      const inStock = document.querySelector('#shopNewStock').value === 'available';
-      await shopProductRequest('shop_products', 'POST', {
-        id: id,
-        name: name,
-        hi_name: document.querySelector('#shopNewHindiName').value.trim() || name,
-        variant: document.querySelector('#shopNewVariant').value.trim(),
-        hi_variant: document.querySelector('#shopNewHindiVariant').value.trim() || document.querySelector('#shopNewVariant').value.trim(),
-        primary_unit: document.querySelector('#shopNewPrimaryUnit').value.trim(),
-        secondary_unit: document.querySelector('#shopNewSecondaryUnit').value.trim(),
-        category: document.querySelector('#shopNewCategory').value,
-        price: price,
-        qty: inStock ? 1 : 0,
-        icon: '🌱',
-        wash: '#edf4dc',
-        interest_id: id,
-        interest_cycle: 1,
-        sort_order: products.length + 1,
-        active: true
-      }, session);
-      document.querySelector('#shopAddProductForm').reset();
-      status.textContent = text('productAdded');
-      await refreshShopCatalog();
-    } catch (error) {
-      status.textContent = error.message || text('productError');
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  function csvCell(value) {
-    let textValue = value == null ? '' : (typeof value === 'object' ? JSON.stringify(value) : String(value));
-    // Prevent spreadsheet formula execution for values originating in customer/order data.
-    if (/^[=+@\-]/.test(textValue)) textValue = "'" + textValue;
-    return '"' + textValue.replace(/"/g, '""') + '"';
-  }
-
-  async function downloadClosedOrderReport() {
-    const button = document.querySelector('#shopDownloadClosedOrders');
-    const status = document.querySelector('#shopClearOrdersStatus');
-    const original = button.querySelector('span')?.textContent || button.textContent;
-    button.disabled = true;
-    status.textContent = '';
-    try {
-      const session = await restoreCustomerSession();
-      if (!session || !(await isShopAdmin(session))) throw new Error(text('loadFailed'));
-      const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?select=id,order_number,customer_name,customer_phone,items,estimated_total,pickup_note,status,created_at,accepted_at,updated_at&status=in.(collected,cancelled)&order=created_at.asc&limit=10000';
-      const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey, Authorization: 'Bearer ' + session.access_token } });
-      let orders = [];
-      try { orders = await response.json(); } catch (_) {}
-      if (!response.ok || !Array.isArray(orders)) throw new Error(text('loadFailed'));
-      if (!orders.length) { status.textContent = text('noClosedOrdersToDownload'); return; }
-      const headers = ['Order ID','Order number','Customer name','Phone','Items','Total','Note','Status','Created at','Accepted at','Updated at'];
-      const rows = orders.map(function (order) {
-        return [order.id, order.order_number, order.customer_name, order.customer_phone, order.items, order.estimated_total, order.pickup_note, order.status, order.created_at, order.accepted_at, order.updated_at];
-      });
-      const csvRows = rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n') + '\r\n';
-      // On supported browsers, let the owner select the master CSV once and append each new batch to it.
-      if (window.showSaveFilePicker) {
-        const handle = await window.showSaveFilePicker({
-          suggestedName: 'Agrijunction-Sales-Records.csv',
-          types: [{ description: 'Excel-compatible CSV file', accept: { 'text/csv': ['.csv'] } }]
-        });
-        const file = await handle.getFile();
-        const writable = await handle.createWritable({ keepExistingData: true });
-        if (file.size === 0) await writable.write('\uFEFF' + headers.map(csvCell).join(',') + '\r\n');
-        else await writable.seek(file.size);
-        await writable.write(csvRows);
-        await writable.close();
-      } else {
-        // Browser fallback: retain a consistent filename; the browser may save a numbered copy.
-        const csv = '\uFEFF' + [headers, ...rows].map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const objectUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = objectUrl;
-        link.download = 'Agrijunction-Sales-Records.csv';
-        document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(objectUrl);
-      }
-      status.textContent = text('downloadedClosedOrders').replace('{count}', String(orders.length));
-    } catch (error) {
-      if (error && error.name === 'AbortError') status.textContent = 'Download cancelled. No orders were changed.';
-      else status.textContent = error.message || text('loadFailed');
-    } finally {
-      button.disabled = false;
-      const span = button.querySelector('span'); if (span) span.textContent = original;
-    }
-  }
-
-  document.querySelector('#shopDownloadClosedOrders').addEventListener('click', downloadClosedOrderReport);
-
-  document.querySelector('#shopClearClosedOrders').addEventListener('click', async function () {
-    const button = this;
-    const status = document.querySelector('#shopClearOrdersStatus');
-    status.textContent = '';
-    try {
-      const session = await restoreCustomerSession();
-      if (!session || !(await isShopAdmin(session))) return;
-      if (!window.confirm(text('confirmClearClosedOrders'))) return;
-      button.disabled = true;
-      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/rpc/clear_completed_cancelled_pickup_orders', {
-        method: 'POST',
-        headers: {
-          apikey: interestBackend.publishableKey,
-          Authorization: 'Bearer ' + session.access_token,
-          'Content-Type': 'application/json'
-        },
-        body: '{}'
-      });
-      let deleted = 0;
-      try { deleted = Number(await response.json()) || 0; } catch (_) {}
-      if (!response.ok) throw new Error(text('loadFailed'));
-      status.textContent = text('clearedClosedOrders').replace('{count}', String(deleted));
-      await refreshPickupOrders();
-    } catch (error) {
-      status.textContent = error.message || text('loadFailed');
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  const shopPickupOrders = document.querySelector('#shopPickupOrders');
-  shopPickupOrders.addEventListener('click', function (event) {
-    const button = event.target.closest('[data-complete-order]');
-    if (!button) return;
-    event.preventDefault();
-    markOrderCollected(button.dataset.completeOrder, button);
-  });
-  let activeOrderSwipe = null;
-  function finishOrderSwipe(accept) {
-    if (!activeOrderSwipe) return;
-    const swipe = activeOrderSwipe;
-    activeOrderSwipe = null;
-    swipe.card.style.transform = '';
-    swipe.card.removeAttribute('data-swipe-direction');
-    swipe.card.removeAttribute('data-swipe-label');
-    if (accept) saveSwipedOrder(swipe.card.dataset.swipeOrder, swipe.dx > 0 ? 'accepted' : 'cancelled');
-  }
-  shopPickupOrders.addEventListener('pointerdown', function (event) {
-    const card = event.target.closest('[data-swipe-order]');
-    if (!card || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    activeOrderSwipe = { card: card, pointerId: event.pointerId, x: event.clientX, y: event.clientY, dx: 0 };
-    try { card.setPointerCapture(event.pointerId); } catch (_) {}
-  });
-  shopPickupOrders.addEventListener('pointermove', function (event) {
-    if (!activeOrderSwipe || activeOrderSwipe.pointerId !== event.pointerId) return;
-    const swipe = activeOrderSwipe;
-    const dx = event.clientX - swipe.x;
-    const dy = event.clientY - swipe.y;
-    if (Math.abs(dy) > Math.abs(dx) + 12 && Math.abs(dy) > 18) { finishOrderSwipe(false); return; }
-    if (Math.abs(dx) < 8) return;
-    event.preventDefault();
-    swipe.dx = dx;
-    swipe.card.style.transform = 'translateX(' + Math.max(-105, Math.min(105, dx)) + 'px)';
-    swipe.card.dataset.swipeDirection = dx < 0 ? 'left' : 'right';
-    swipe.card.dataset.swipeLabel = dx < 0 ? text('cancel') : text('accept');
-  });
-  shopPickupOrders.addEventListener('pointerup', function (event) {
-    if (!activeOrderSwipe || activeOrderSwipe.pointerId !== event.pointerId) return;
-    const accepted = Math.abs(activeOrderSwipe.dx) >= 72;
-    finishOrderSwipe(accepted);
-  });
-  shopPickupOrders.addEventListener('pointercancel', function (event) {
-    if (activeOrderSwipe && activeOrderSwipe.pointerId === event.pointerId) finishOrderSwipe(false);
-  });
-  shopPickupOrders.addEventListener('keydown', function (event) {
-    const card = event.target.closest('[data-swipe-order]');
-    if (!card || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
-    event.preventDefault();
-    saveSwipedOrder(card.dataset.swipeOrder, event.key === 'ArrowRight' ? 'accepted' : 'cancelled');
-  });
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && pickupOrderRefreshTimer) refreshPickupOrders();
-    if (document.visibilityState === 'visible' && trackedOrdersRefreshTimer && activePickupView === 'orders') refreshTrackedOrders();
-  });
-
   function refreshPickupLabels() {
-    document.querySelector('#shopOrdersTitle').textContent = text('shopOrders');
-    document.querySelector('#shopOrdersIntro').textContent = text('shopIntro');
-    document.querySelector('#shopClearClosedOrders').textContent = text('clearClosedOrders');
-    document.querySelector('#shopProductsTitle').textContent = text('productsTitle');
-    document.querySelector('#shopAddProductTitle').textContent = text('addProduct');
-    document.querySelector('#shopNameLabel').textContent = text('productName');
-    document.querySelector('#shopHindiNameLabel').textContent = text('hindiName');
-    document.querySelector('#shopVariantLabel').textContent = text('productVariant');
-    document.querySelector('#shopPrimaryUnitLabel').textContent = text('primaryUnit');
-    document.querySelector('#shopSecondaryUnitLabel').textContent = text('secondaryUnit');
-    document.querySelector('#shopHindiVariantLabel').textContent = text('hindiVariant');
-    document.querySelector('#shopCategoryLabel').textContent = text('productCategory');
-    document.querySelector('#shopPriceLabel').textContent = text('productPrice');
-    document.querySelector('#shopStockLabel').textContent = text('productStock');
-    document.querySelector('#shopAddProductButton').textContent = text('addProduct');
-    document.querySelector('#shopNewStock').options[0].textContent = text('available');
-    document.querySelector('#shopNewStock').options[1].textContent = text('outOfStock');
-    renderShopProducts();
-    cartToggle.setAttribute('aria-label', text('openCart') + ' (' + cartLines().reduce(function (sum, line) { return sum + line.quantity; }, 0) + ')');
     document.querySelector('#pickupBottomCartLabel').textContent = text('bottomCart');
     document.querySelector('#pickupBottomOrdersLabel').textContent = text('bottomOrders');
+    cartToggle.setAttribute('aria-label', text('openCart') + ' (' + cartLines().reduce(function (sum, line) { return sum + line.quantity; }, 0) + ')');
     ordersToggle.setAttribute('aria-label', text('bottomOrders'));
     document.querySelectorAll('.add-to-pickup').forEach(function (button) { button.textContent = text('pickupButton'); });
     renderCart();
     if (overlay.style.display !== 'none') {
       document.querySelector('#pickupTitle').textContent = text(activePickupView === 'orders' ? 'orders' : 'cart');
       document.querySelector('#pickupIntro').textContent = text(activePickupView === 'orders' ? 'ordersIntro' : 'intro');
-      if (activePickupView === 'orders') refreshTrackedOrders();
     }
-  }
-
-  document.querySelectorAll('.language-options button').forEach(function (button) {
-    button.addEventListener('click', function () {
-      bottomNav.style.display = 'grid';
-      window.setTimeout(refreshPickupLabels, 0);
-    });
-  });
-
-  Object.assign(labels.en, {
-    productsTitle: 'Manage products', addProduct: 'Add product', productName: 'Product name',
-    hindiName: 'Hindi name (optional)', productVariant: 'Variant / pack size',
-    hindiVariant: 'Hindi variant (optional)', productCategory: 'Category', productPrice: 'Price',
-    productStock: 'Stock status', primaryUnit: 'Primary unit', secondaryUnit: 'Secondary unit (optional)', productQty: 'Quantity', saveStock: 'Save stock',
-    available: 'Available', outOfStock: 'Out of stock',
-    savePrice: 'Save price', markAvailable: 'Mark available', markOut: 'Mark out of stock',
-    removeProduct: 'Remove', productAdded: 'Product added.', productSaved: 'Product updated.',
-    productRemoved: 'Product removed.', productError: 'Could not update products. Try again.',
-    confirmRemove: 'Remove this product from the shop?', noProducts: 'No products listed yet.',
-    shopIntro: 'Swipe left to cancel. Swipe right to accept the order. Customers will pick up and pay at the shop.',
-    swipeLeft: 'Swipe left to cancel', swipeRight: 'Swipe right to accept',
-    swipeHint: 'Swipe left to cancel, or right to accept the order.',
-    accept: 'Accept', cancel: 'Cancel', acceptedPickup: 'Pick up and pay at the shop',
-    downloadClosedOrders: 'Download sales / order report', noClosedOrdersToDownload: 'No completed or cancelled orders to download.', downloadedClosedOrders: 'Downloaded {count} order records. You can now clear the completed list.',
-    clearClosedOrders: 'Clear completed & cancelled orders',
-    confirmClearClosedOrders: 'Clear all completed and cancelled orders? Pending, accepted, and ready orders will stay.',
-    clearedClosedOrders: 'Cleared {count} orders.'
-  });
-  Object.assign(labels.hi, {
-    productsTitle: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0938\u0902\u092d\u093e\u0932\u0947\u0902',
-    addProduct: '\u0909\u0924\u094d\u092a\u093e\u0926 \u091c\u094b\u0921\u093c\u0947\u0902',
-    productName: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0915\u093e \u0928\u093e\u092e',
-    hindiName: '\u0939\u093f\u0928\u094d\u0926\u0940 \u0928\u093e\u092e (\u091c\u093c\u0930\u0942\u0930\u0940 \u0928\u0939\u0940\u0902)',
-    productVariant: '\u0935\u0947\u0930\u093f\u090f\u0902\u091f / \u092a\u0948\u0915 \u0938\u093e\u0907\u091c\u093c',
-    hindiVariant: '\u0939\u093f\u0928\u094d\u0926\u0940 \u0935\u0947\u0930\u093f\u090f\u0902\u091f (\u091c\u093c\u0930\u0942\u0930\u0940 \u0928\u0939\u0940\u0902)',
-    productCategory: '\u0936\u094d\u0930\u0947\u0923\u0940', productPrice: '\u0915\u0940\u092e\u0924',
-    productStock: '\u0936\u0941\u0930\u0941\u0906\u0924\u0940 \u0938\u094d\u091f\u0949\u0915',
-    productQty: '\u092e\u093e\u0924\u094d\u0930\u093e',
-    saveStock: '\u0938\u094d\u091f\u0949\u0915 \u0938\u0939\u0947\u091c\u0947\u0902',
-    available: '\u0909\u092a\u0932\u092c\u094d\u0927', outOfStock: '\u0938\u094d\u091f\u0949\u0915 \u092e\u0947\u0902 \u0928\u0939\u0940\u0902',
-    savePrice: '\u0915\u0940\u092e\u0924 \u0938\u0939\u0947\u091c\u0947\u0902',
-    markAvailable: '\u0909\u092a\u0932\u092c\u094d\u0927 \u0915\u0930\u0947\u0902',
-    markOut: '\u0938\u094d\u091f\u0949\u0915 \u0938\u092e\u093e\u092a\u094d\u0924 \u0915\u0930\u0947\u0902',
-    removeProduct: '\u0939\u091f\u093e\u090f\u0901',
-    productAdded: '\u0909\u0924\u094d\u092a\u093e\u0926 \u091c\u094b\u0921\u093c \u0926\u093f\u092f\u093e\u0964',
-    productSaved: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0905\u092a\u0921\u0947\u091f \u0939\u094b \u0917\u092f\u093e\u0964',
-    productRemoved: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0939\u091f\u093e \u0926\u093f\u092f\u093e\u0964',
-    productError: '\u0909\u0924\u094d\u092a\u093e\u0926 \u092c\u0926\u0932\u0928\u0947 \u092e\u0947\u0902 \u0926\u093f\u0915\u094d\u0915\u0924 \u0939\u0941\u0908\u0964 \u092b\u093f\u0930 \u0915\u094b\u0936\u093f\u0936 \u0915\u0930\u0947\u0902\u0964',
-    confirmRemove: '\u0915\u094d\u092f\u093e \u0907\u0938 \u0909\u0924\u094d\u092a\u093e\u0926 \u0915\u094b \u0926\u0941\u0915\u093e\u0928 \u0938\u0947 \u0939\u091f\u093e\u090f\u0901?',
-    noProducts: '\u0905\u092d\u0940 \u0915\u094b\u0908 \u0909\u0924\u094d\u092a\u093e\u0926 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964',
-    productStock: '\u0938\u094d\u091f\u0949\u0915 \u0938\u094d\u0925\u093f\u0924\u093f'
-  });
-  Object.assign(labels.hi, {
-    shopIntro: 'बाएँ स्वाइप करें: रद्द करें। दाएँ स्वाइप करें: ऑर्डर स्वीकार करें। ग्राहक दुकान से सामान लें और भुगतान दुकान पर करें।',
-    swipeLeft: 'रद्द करने के लिए बाएँ स्वाइप करें',
-    swipeRight: 'स्वीकार करने के लिए दाएँ स्वाइप करें',
-    swipeHint: 'रद्द करने के लिए बाएँ स्वाइप करें, या ऑर्डर स्वीकार करने के लिए दाएँ स्वाइप करें।',
-    accept: 'स्वीकार', cancel: 'रद्द', acceptedPickup: 'दुकान से सामान लें और दुकान पर भुगतान करें'
-  });
-  Object.assign(labels.hi, {
-    downloadClosedOrders: 'बिक्री / ऑर्डर रिपोर्ट डाउनलोड करें', noClosedOrdersToDownload: 'डाउनलोड करने के लिए कोई पूरा या रद्द ऑर्डर नहीं है।', downloadedClosedOrders: '{count} ऑर्डर रिकॉर्ड डाउनलोड हुए। अब आप पूरी हुई सूची हटा सकते हैं।',
-    clearClosedOrders: 'लिए गए और रद्द ऑर्डर हटाएँ',
-    confirmClearClosedOrders: 'क्या सभी लिए गए और रद्द ऑर्डर हटाएँ? लंबित, स्वीकार और तैयार ऑर्डर बने रहेंगे।',
-    clearedClosedOrders: '{count} ऑर्डर हटाए गए।'
-  });
-  accountCopy.en.title = 'Shop owner access';
-  accountCopy.en.intro = 'Enter the shop password to open owner tools.';
-  accountCopy.hi.title = 'दुकान मालिक का प्रवेश';
-  accountCopy.hi.intro = 'दुकान के मालिक के टूल खोलने के लिए पासवर्ड दर्ज करें।';
-  document.querySelector('#accountToggle').style.display = 'none';
-  document.querySelector('#accountModeToggle').hidden = true;
-  document.querySelector('#accountModeToggle').style.display = 'none';
-  document.querySelector('.brand').setAttribute('aria-label', 'Agrijunction home; click the name for shop owner access');
-  document.querySelector('.brand-name').style.cursor = 'default';
-  document.querySelector('.brand-name').onclick = null;
-  document.querySelector('.brand-name').removeAttribute('title');
-  const shopOwnerLoginEmail = 'st208715@gmail.com';
-  const ownerForgotPasswordButton = document.querySelector('#ownerForgotPassword');
-  const recoveryOverlay = document.querySelector('#recoveryOverlay');
-  const recoveryForm = document.querySelector('#recoveryForm');
-  const recoveryStatus = document.querySelector('#recoveryStatus');
-  const recoverySubmit = document.querySelector('#recoverySubmit');
-  let recoveryAccessToken = '';
-
-  function setRecoveryPasswordToggle(buttonId, inputId) {
-    const button = document.querySelector(buttonId);
-    const input = document.querySelector(inputId);
-    button.addEventListener('click', function () {
-      const showPassword = input.type === 'password';
-      input.type = showPassword ? 'text' : 'password';
-      const label = showPassword ? (lang === 'hi' ? 'पासवर्ड छिपाएँ' : 'Hide password') : (lang === 'hi' ? 'पासवर्ड दिखाएँ' : 'Show password');
-      button.setAttribute('aria-pressed', String(showPassword));
-      button.setAttribute('aria-label', label);
-      button.title = label;
-    });
-  }
-  setRecoveryPasswordToggle('#toggleNewOwnerPassword', '#newOwnerPassword');
-  setRecoveryPasswordToggle('#toggleConfirmOwnerPassword', '#confirmOwnerPassword');
-
-  ownerForgotPasswordButton.addEventListener('click', async function () {
-    const hindi = lang === 'hi';
-    const origin = window.location.origin;
-    const redirectTo = origin && origin !== 'null' ? origin + window.location.pathname : '';
-    const endpoint = interestBackend.url.replace(/\/$/, '') + '/auth/v1/recover' +
-      (redirectTo ? '?redirect_to=' + encodeURIComponent(redirectTo) : '');
-    ownerForgotPasswordButton.disabled = true;
-    accountStatus.textContent = hindi ? 'रीसेट ईमेल भेजा जा रहा है…' : 'Sending password reset email…';
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { apikey: interestBackend.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: shopOwnerLoginEmail })
-      });
-      const result = await response.json().catch(function () { return {}; });
-      if (!response.ok) throw new Error(result.msg || result.message || (hindi ? 'रीसेट ईमेल नहीं भेजा जा सका।' : 'Could not send the reset email.'));
-      accountStatus.textContent = hindi ? 'रीसेट लिंक के लिए ईमेल देखें। लिंक खोलकर नया पासवर्ड चुनें।' : 'Check your email for the reset link. Open it to choose a new password.';
-    } catch (error) {
-      accountStatus.textContent = error.message || (hindi ? 'रीसेट ईमेल नहीं भेजा जा सका।' : 'Could not send the reset email.');
-    } finally {
-      ownerForgotPasswordButton.disabled = false;
-    }
-  });
-
-  recoveryForm.addEventListener('submit', async function (event) {
-    event.preventDefault();
-    const hindi = lang === 'hi';
-    const newPassword = document.querySelector('#newOwnerPassword').value;
-    const confirmedPassword = document.querySelector('#confirmOwnerPassword').value;
-    if (!recoveryAccessToken) {
-      recoveryStatus.textContent = hindi ? 'यह रीसेट लिंक मान्य नहीं है। नया लिंक भेजें।' : 'This reset link is not valid. Request a new one.';
-      return;
-    }
-    if (newPassword !== confirmedPassword) {
-      recoveryStatus.textContent = hindi ? 'दोनों पासवर्ड एक जैसे होने चाहिए।' : 'The passwords do not match.';
-      return;
-    }
-    recoverySubmit.disabled = true;
-    recoveryStatus.textContent = '';
-    try {
-      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/auth/v1/user', {
-        method: 'PUT',
-        headers: {
-          apikey: interestBackend.publishableKey,
-          Authorization: 'Bearer ' + recoveryAccessToken,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ password: newPassword })
-      });
-      const result = await response.json().catch(function () { return {}; });
-      if (!response.ok) throw new Error(result.msg || result.message || (hindi ? 'पासवर्ड नहीं बदला जा सका।' : 'Could not update the password.'));
-      recoveryAccessToken = '';
-      recoveryForm.reset();
-      recoveryStatus.textContent = hindi ? 'पासवर्ड बदल गया। अब इस नए पासवर्ड से मालिक के रूप में साइन इन करें।' : 'Password changed. You can now sign in as the owner with your new password.';
-    } catch (error) {
-      recoveryStatus.textContent = error.message || (hindi ? 'पासवर्ड नहीं बदला जा सका।' : 'Could not update the password.');
-    } finally {
-      recoverySubmit.disabled = false;
-    }
-  });
-
-  function openRecoveryFromEmailLink() {
-    const url = new URL(window.location.href);
-    const hashParams = new URLSearchParams(url.hash.replace(/^#/, ''));
-    const type = hashParams.get('type') || url.searchParams.get('type');
-    const accessToken = hashParams.get('access_token') || url.searchParams.get('access_token');
-    if (type !== 'recovery' || !accessToken) return;
-    recoveryAccessToken = accessToken;
-    window.history.replaceState({}, document.title, window.location.pathname);
-    recoveryOverlay.style.display = 'grid';
-    recoveryOverlay.setAttribute('aria-hidden', 'false');
-    window.setTimeout(function () { document.querySelector('#newOwnerPassword').focus(); }, 0);
-  }
-  openRecoveryFromEmailLink();
-
-  document.querySelector('#recoveryClose').addEventListener('click', function () {
-    recoveryOverlay.style.display = 'none';
-    recoveryOverlay.setAttribute('aria-hidden', 'true');
-  });
-  recoveryOverlay.addEventListener('click', function (event) {
-    if (event.target === recoveryOverlay) {
-      recoveryOverlay.style.display = 'none';
-      recoveryOverlay.setAttribute('aria-hidden', 'true');
-    }
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && recoveryOverlay.style.display !== 'none') {
-      recoveryOverlay.style.display = 'none';
-      recoveryOverlay.setAttribute('aria-hidden', 'true');
-    }
-  });
-  function openShopOwnerPassword() {
-    const email = shopOwnerLoginEmail;
-    setAccountMode('signin');
-    const emailInput = document.querySelector('#accountEmailInput');
-    emailInput.value = email;
-    emailInput.required = false;
-    emailInput.closest('.account-field').hidden = true;
-    emailInput.closest('.account-field').style.display = 'none';
-    document.querySelector('#accountSignupFields').hidden = true;
-    document.querySelector('#accountSignupFields').style.display = 'none';
-    document.querySelector('#accountSignedOut').hidden = false;
-    document.querySelector('#accountProfile').hidden = true;
-    document.querySelector('#accountProfile .account-intro').style.display = 'none';
-    document.querySelector('#profileForm').style.display = 'none';
-    document.querySelector('#profileStatus').style.display = 'none';
-    passwordInput.value = '';
-    passwordInput.type = 'password';
-    passwordVisibilityButton.setAttribute('aria-pressed', 'false');
-    const showPasswordLabel = lang === 'hi' ? 'पासवर्ड दिखाएँ' : 'Show password';
-    passwordVisibilityButton.setAttribute('aria-label', showPasswordLabel);
-    passwordVisibilityButton.title = showPasswordLabel;
-    document.querySelector('#accountOverlay').style.display = 'grid';
-    document.querySelector('#accountOverlay').setAttribute('aria-hidden', 'false');
-    document.querySelector('#accountStatus').textContent = '';
-    document.querySelector('#profileStatus').textContent = '';
-    window.setTimeout(function () { document.querySelector('#accountPassword').focus(); }, 0);
   }
   const passwordInput = document.querySelector('#accountPassword');
   const passwordVisibilityButton = document.querySelector('#togglePasswordVisibility');
@@ -1321,29 +692,11 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     passwordVisibilityButton.setAttribute('aria-pressed', String(showPassword));
     passwordVisibilityButton.setAttribute('aria-label', label);
     passwordVisibilityButton.title = label;
-  });
-  const ownerProfileNode = document.querySelector('#accountProfile');
-  new MutationObserver(function () {
-    if (ownerProfileNode.hidden) return;
-    restoreCustomerSession().then(async function (session) {
-      if (session && await isShopAdmin(session)) {
-        window.setTimeout(refreshPickupOrders, 120);
-      }
-    }).catch(function () {});
-  }).observe(ownerProfileNode, { attributes: true, attributeFilter: ['hidden'] });
-  document.querySelector('.brand').addEventListener('click', function (event) {
-    if (!event.target.closest('.brand-name')) return;
-    event.preventDefault();
-    openShopOwnerPassword();
-  });
-  document.querySelector('.brand').addEventListener('keydown', function (event) {
-    if (event.target !== this || (event.key !== 'Enter' && event.key !== ' ')) return;
-    event.preventDefault();
-    openShopOwnerPassword();
-  });
-  updateCartBadge();
+  });  updateCartBadge();
   refreshPickupLabels();
   refreshShopCatalog();
+  window.setInterval(function () { if (document.visibilityState === 'visible') refreshShopCatalog(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refreshShopCatalog(); });
 })();
 </script>
 <script>
@@ -1403,3 +756,4 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
 })();
 </script>
 </body></html>
+
