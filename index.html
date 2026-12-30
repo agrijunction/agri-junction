@@ -146,7 +146,7 @@ function render(){
  let rows=products.filter(p=>(category==='All'||p.category===category)&&(`${p.name} ${p.hi} ${p.variant} ${p.hiVariant} ${p.category}`).toLowerCase().includes(q));
  if(sort.value==='low')rows.sort((a,b)=>a.price-b.price);if(sort.value==='high')rows.sort((a,b)=>b.price-a.price);if(sort.value==='az')rows.sort((a,b)=>(lang==='hi'?a.hi:a.name).localeCompare(lang==='hi'?b.hi:b.name));
  document.querySelector('#count').textContent=`· ${rows.length} ${t.products}`;
- grid.innerHTML=rows.length?rows.map(p=>{const voted=hasInterestVote(p),productId=p.interestId||p.name;return `<article class="card"><div class="product-visual" style="--wash:${p.wash}"><span class="stock ${p.qty>0?'':'out'}">${p.qty>0?t.available:t.outOfStock}</span><span class="product-icon" aria-hidden="true">${p.icon}</span></div><div class="category">${lang==='hi'?({Seeds:'बीज',Fertilizers:'खाद',Equipment:'उपकरण','Crop care':'फसल देखभाल'}[p.category]):p.category}</div><h3 title="${lang==='hi'?p.hi:p.name}">${lang==='hi'?p.hi:p.name}</h3><div class="variant">${lang==='hi'?p.hiVariant:p.variant}</div><div class="price-row"><div><div class="price">${money(p.price)} <small>/ ${t.unit}</small></div><div class="gst">${t.gst}</div></div></div>${p.qty===0?`<div class="interest-row"><button class="interest-button" type="button" data-interest-product="${productId}" aria-pressed="${voted}" ${!backendReady||!browserId?'disabled':''}>${voted?t.interestWithdraw:t.interestLabel}</button><div class="interest-count-wrap"><strong class="interest-count" aria-live="polite">${backendReady?'…':'—'}</strong><small class="interest-count-note">${backendReady?t.interestCountNote:t.interestSetupNote}</small></div></div>`:''}</article>`}).join(''):`<div class="empty"><strong>${t.empty}</strong>${t.tryAgain}</div>`;
+ grid.innerHTML=rows.length?rows.map(p=>{const voted=hasInterestVote(p),productId=p.interestId||p.name;return `<article class="card"><div class="product-visual" style="--wash:${p.wash}"><span class="stock ${p.qty>0?'':'out'}">${p.qty>0?t.available:t.outOfStock}</span><span class="product-icon" aria-hidden="true">${p.icon}</span></div><div class="category">${lang==='hi'?({Seeds:'बीज',Fertilizers:'खाद',Equipment:'उपकरण','Crop care':'फसल देखभाल'}[p.category]):p.category}</div><h3 title="${lang==='hi'?p.hi:p.name}">${lang==='hi'?p.hi:p.name}</h3><div class="variant">${lang==='hi'?p.hiVariant:p.variant}</div><div class="price-row"><div><div class="price">${money(p.price)} <small>/ ${p.primaryUnit||t.unit}${p.secondaryUnit?' · '+p.secondaryUnit:''}</small></div><div class="gst">${t.gst}</div></div></div>${p.qty===0?`<div class="interest-row"><button class="interest-button" type="button" data-interest-product="${productId}" aria-pressed="${voted}" ${!backendReady||!browserId?'disabled':''}>${voted?t.interestWithdraw:t.interestLabel}</button><div class="interest-count-wrap"><strong class="interest-count" aria-live="polite">${backendReady?'…':'—'}</strong><small class="interest-count-note">${backendReady?t.interestCountNote:t.interestSetupNote}</small></div></div>`:''}</article>`}).join(''):`<div class="empty"><strong>${t.empty}</strong>${t.tryAgain}</div>`;
  refreshInterestCounts();
  grid.querySelectorAll('.interest-button').forEach(button=>button.addEventListener('click',async()=>{const product=products.find(p=>(p.interestId||p.name)===button.dataset.interestProduct),row=button.closest('.interest-row'),countNode=row.querySelector('.interest-count'),noteNode=row.querySelector('.interest-count-note');if(!product||!interestBackendReady()||!browserId)return;const wasVoted=hasInterestVote(product);button.disabled=true;button.textContent=t.interestSaving;try{const count=await interestRpc(wasVoted?'remove_product_interest_vote':'register_product_interest',{p_product_id:product.interestId||product.name,p_cycle:product.interestCycle||1,p_browser_id:browserId});if(wasVoted)localStorage.removeItem(interestKey(product));else localStorage.setItem(interestKey(product),'1');const isVoted=!wasVoted;button.textContent=isVoted?t.interestWithdraw:t.interestLabel;button.setAttribute('aria-pressed',String(isVoted));button.disabled=false;countNode.textContent=String(count);noteNode.textContent=t.interestCountNote}catch{button.disabled=false;button.textContent=hasInterestVote(product)?t.interestWithdraw:t.interestLabel;button.setAttribute('aria-pressed',String(hasInterestVote(product)));noteNode.textContent=t.interestUnavailable}}));
 }
@@ -196,7 +196,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       success: 'Request submitted. The shop will confirm availability.',
       orders: 'My pickup orders', noOrders: 'No pickup orders yet.',
       order: 'Order', status: 'Status', pending: 'Waiting for shop confirmation',
-      accepted: 'Accepted by the shop', ready: 'Ready for pickup',
+      accepted: 'Accepted', ready: 'Ready for pickup',
       collected: 'Collected', cancelled: 'Cancelled', shopOrders: 'Shop orders',
       shopIntro: 'Review requests and update their pickup status.',
       saveStatus: 'Save status', orderFailed: 'Could not submit the order. Please try again.',
@@ -217,7 +217,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       success: 'अनुरोध भेज दिया गया। दुकान उपलब्धता की पुष्टि करेगी।',
       orders: 'मेरे पिकअप ऑर्डर', noOrders: 'अभी कोई पिकअप ऑर्डर नहीं है।',
       order: 'ऑर्डर', status: 'स्थिति', pending: 'दुकान की पुष्टि का इंतज़ार',
-      accepted: 'दुकान ने स्वीकार किया', ready: 'पिकअप के लिए तैयार',
+      accepted: 'स्वीकार किया गया', ready: 'पिकअप के लिए तैयार',
       collected: 'ले लिया गया', cancelled: 'रद्द', shopOrders: 'दुकान के ऑर्डर',
       shopIntro: 'अनुरोध देखें और पिकअप की स्थिति बदलें।',
       saveStatus: 'स्थिति सहेजें', orderFailed: 'ऑर्डर नहीं भेजा गया। फिर कोशिश करें।',
@@ -226,8 +226,9 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }
   };
 
-  Object.assign(labels.en, { collected: 'Completed', markCollected: 'Completed', savingCollected: 'Saving...' });
-  Object.assign(labels.hi, { markCollected: '\u092a\u0942\u0930\u094d\u0923', savingCollected: '\u0938\u0947\u0935 \u0939\u094b \u0930\u0939\u093e \u0939\u0948...' });
+  Object.assign(labels.en, { collected: 'Completed', markCollected: 'Mark as completed', savingCollected: 'Saving...' });
+  Object.assign(labels.en, { primaryUnit: 'Primary unit', secondaryUnit: 'Secondary unit (optional)' });
+  Object.assign(labels.hi, { primaryUnit: '\u092a\u094d\u0930\u093e\u0925\u092e\u093f\u0915 \u0907\u0915\u093e\u0908', secondaryUnit: '\u0926\u094d\u0935\u093f\u0924\u0940\u092f\u0915 \u0907\u0915\u093e\u0908 (\u0935\u0948\u0915\u0932\u094d\u092a\u093f\u0915)', markCollected: '\u092a\u093f\u0915\u0905\u092a \u092a\u0942\u0930\u093e \u0915\u0930\u0947\u0902', savingCollected: '\u0938\u0947\u0935 \u0939\u094b \u0930\u0939\u093e \u0939\u0948...' });
   function text(key) {
     return (labels[lang] || labels.en)[key];
   }
@@ -255,14 +256,6 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }).slice(0, 30);
   } catch (_) {
     trackedOrders = [];
-  }
-
-  function clearCustomerOrderHistory() {
-    trackedOrders = [];
-    try { localStorage.removeItem(trackedOrdersStorageKey); } catch (_) {}
-    const status = document.querySelector('#customerClearOrdersStatus');
-    if (status) status.textContent = text('customerOrdersCleared');
-    refreshTrackedOrders();
   }
 
   function rememberOrder(order) {
@@ -307,7 +300,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     '.pickup-quantity{display:flex;align-items:center;gap:8px}.pickup-quantity button{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.pickup-quantity span{min-width:18px;text-align:center;font-size:12px;font-weight:750}',
     '.pickup-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.pickup-total{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid var(--line);font-size:13px}.pickup-total strong{font-size:17px;color:var(--green)}.pickup-only-note{margin:0 0 14px;padding:11px 12px;border:1px solid #dcebd6;border-radius:11px;background:#f0f7ec;color:#315f3b;font-size:11px;font-weight:750}',
     '.pickup-primary{width:100%;min-height:44px;border:0;border-radius:11px;background:var(--green);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.pickup-primary:hover{background:var(--deep)}.pickup-primary:disabled{opacity:.6;cursor:wait}.pickup-checkout{display:grid;gap:11px;margin-top:14px;padding-top:15px;border-top:1px solid var(--line)}.pickup-checkout[hidden]{display:none}.pickup-checkout label{display:grid;gap:6px;font-size:11px;font-weight:750}.pickup-checkout input,.pickup-checkout textarea{width:100%;min-height:42px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.74);color:var(--ink);font:inherit;font-size:13px}.pickup-checkout textarea{min-height:70px;resize:vertical}.pickup-message{min-height:18px;margin:0;text-align:center;color:var(--muted);font-size:12px;line-height:1.4}.pickup-message:empty{display:none}',
-    '.pickup-account-section{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}.pickup-account-section h3{margin:0 0 9px;font-size:16px}.pickup-order-list{display:grid;gap:10px}.pickup-order-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.pickup-order-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.pickup-order-top strong{font-size:12px}.pickup-status{display:inline-flex;padding:5px 8px;border-radius:99px;background:#edf5e9;color:#356843;font-size:10px;font-weight:800}.pickup-order-items{margin:9px 0 5px;padding-left:17px;color:var(--muted);font-size:11px;line-height:1.55}.pickup-order-meta{color:var(--muted);font-size:10px}.pickup-admin-controls{display:flex;gap:7px;margin-top:10px}.pickup-admin-controls select{min-width:0;flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:inherit;font-size:11px}.pickup-admin-controls button{padding:8px 10px;border:0;border-radius:9px;background:var(--green);color:#fff;font:inherit;font-size:11px;font-weight:750;cursor:pointer}.pickup-complete-button{display:block;width:100%;min-height:36px;margin-top:10px;padding:8px 10px;border:0;border-radius:9px;background:var(--green);color:#fff;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.pickup-complete-button:disabled{opacity:.65;cursor:wait}',
+    '.pickup-account-section{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}.pickup-account-section h3{margin:0 0 9px;font-size:16px}.pickup-order-list{display:grid;gap:10px}.pickup-order-card{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55)}.pickup-order-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.pickup-order-top strong{font-size:12px}.pickup-status{display:inline-flex;padding:5px 8px;border-radius:99px;background:#edf5e9;color:#356843;font-size:10px;font-weight:800}.pickup-order-items{margin:9px 0 5px;padding-left:17px;color:var(--muted);font-size:11px;line-height:1.55}.pickup-accepted-instruction{margin-top:9px;padding:9px 11px;border-radius:9px;background:#edf5e9;color:#246b3e}.pickup-order-meta{color:var(--muted);font-size:10px}.pickup-admin-controls{display:flex;gap:7px;margin-top:10px}.pickup-admin-controls select{min-width:0;flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:inherit;font-size:11px}.pickup-admin-controls button{padding:8px 10px;border:0;border-radius:9px;background:var(--green);color:#fff;font:inherit;font-size:11px;font-weight:750;cursor:pointer}.pickup-complete-button{display:block;width:100%;min-height:36px;margin-top:10px;padding:8px 10px;border:0;border-radius:9px;background:var(--green);color:#fff;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.pickup-complete-button:disabled{opacity:.65;cursor:wait}',
     'html[data-theme="dark"] .cart-toggle{background:rgba(25,44,31,.78);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-dialog{background:rgba(23,41,29,.97);border-color:rgba(194,222,194,.18)}html[data-theme="dark"] .pickup-close,html[data-theme="dark"] .pickup-line,html[data-theme="dark"] .pickup-order-card{background:rgba(25,44,31,.72);border-color:#344b38;color:var(--ink)}html[data-theme="dark"] .pickup-only-note{background:#203a28;border-color:#355a3b;color:#cae9c6}html[data-theme="dark"] .pickup-checkout input,html[data-theme="dark"] .pickup-checkout textarea,html[data-theme="dark"] .pickup-admin-controls select{background:#14251a;border-color:#304736;color:var(--ink)}',
     '@media(max-width:560px){.cart-toggle{width:38px;justify-content:center;padding:0}.cart-toggle .cart-word{display:none}.pickup-dialog{padding:20px 16px;border-radius:19px}.pickup-dialog-head h2{font-size:22px}.pickup-line{padding:10px}.pickup-admin-controls{flex-direction:column}}'
   ].join('');
@@ -334,7 +327,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-labelledby', 'pickupTitle');
   overlay.style.display = 'none';
-  overlay.innerHTML = '<section class="pickup-dialog" data-swipe-page><div class="pickup-dialog-head"><div><p class="pickup-kicker">Agrijunction · Store pickup</p><h2 id="pickupTitle"></h2><p id="pickupIntro"></p></div><button class="pickup-close" id="pickupClose" type="button" aria-label="Close cart">×</button></div><div class="pickup-page" id="pickupCartView"><div class="pickup-lines" id="pickupLines"></div><p class="pickup-empty" id="pickupEmpty"></p><div class="pickup-total" id="pickupTotalRow"><span id="pickupTotalLabel"></span><strong id="pickupTotalValue"></strong></div><p class="pickup-only-note" id="pickupOnlyNote"></p><button class="pickup-primary" id="pickupContinue" type="button"></button><form class="pickup-checkout" id="pickupCheckout" hidden><label><span id="pickupNameLabel"></span><input id="pickupName" name="name" autocomplete="name" maxlength="120" required></label><label><span id="pickupPhoneLabel"></span><input id="pickupPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required></label><label><span id="pickupNoteLabel"></span><textarea id="pickupNote" name="note" maxlength="500"></textarea></label><button class="pickup-primary" id="pickupSubmit" type="submit"></button><p class="pickup-message" id="pickupMessage" role="status" aria-live="polite"></p></form></div><div class="pickup-page" id="pickupOrdersView" hidden><button type="button" class="shop-clear-orders" id="customerClearOrders"></button><p class="pickup-message" id="customerClearOrdersStatus" role="status" aria-live="polite"></p><p class="pickup-empty" id="pickupOrdersEmpty"></p><div class="pickup-order-list" id="pickupCustomerOrderList"></div><p class="pickup-message" id="pickupOrdersMessage" role="status" aria-live="polite"></p></div></section>';
+  overlay.innerHTML = '<section class="pickup-dialog" data-swipe-page><div class="pickup-dialog-head"><div><p class="pickup-kicker">Agrijunction · Store pickup</p><h2 id="pickupTitle"></h2><p id="pickupIntro"></p></div><button class="pickup-close" id="pickupClose" type="button" aria-label="Close cart">×</button></div><div class="pickup-page" id="pickupCartView"><div class="pickup-lines" id="pickupLines"></div><p class="pickup-empty" id="pickupEmpty"></p><div class="pickup-total" id="pickupTotalRow"><span id="pickupTotalLabel"></span><strong id="pickupTotalValue"></strong></div><p class="pickup-only-note" id="pickupOnlyNote"></p><button class="pickup-primary" id="pickupContinue" type="button"></button><form class="pickup-checkout" id="pickupCheckout" hidden><label><span id="pickupNameLabel"></span><input id="pickupName" name="name" autocomplete="name" maxlength="120" required></label><label><span id="pickupPhoneLabel"></span><input id="pickupPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required></label><label><span id="pickupNoteLabel"></span><textarea id="pickupNote" name="note" maxlength="500"></textarea></label><button class="pickup-primary" id="pickupSubmit" type="submit"></button><p class="pickup-message" id="pickupMessage" role="status" aria-live="polite"></p></form></div><div class="pickup-page" id="pickupOrdersView" hidden><p class="pickup-empty" id="pickupOrdersEmpty"></p><div class="pickup-order-list" id="pickupCustomerOrderList"></div><p class="pickup-message" id="pickupOrdersMessage" role="status" aria-live="polite"></p></div></section>';
   document.body.appendChild(overlay);
 
   function updateCartBadge() {
@@ -576,15 +569,12 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     }).join('');
     const date = new Date(order.created_at).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN');
     const swipeable = isAdmin && order.status === 'pending';
-    let status = orderStatusLabel(order.status);
-    if (order.status === 'accepted' && order.accepted_at) {
-      const readyAt = new Date(new Date(order.accepted_at).getTime() + 60 * 60 * 1000);
-      status = text('acceptedReady') + ' ' + readyAt.toLocaleTimeString(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit' });
-    }
+    const status = orderStatusLabel(order.status);
     const swipeHint = swipeable ? '<div class="pickup-swipe-hint">' + escapeHtml(text('swipeLeft')) + ' · <strong>' + escapeHtml(text('swipeRight')) + '</strong></div>' : '';
-    const collectAction = isAdmin && order.status === 'ready' ? '<button type="button" class="pickup-complete-button" data-complete-order="' + escapeHtml(order.id) + '">' + escapeHtml(text('markCollected')) + '</button>' : '';
+    const collectAction = isAdmin && (order.status === 'accepted' || order.status === 'ready') ? '<button type="button" class="pickup-complete-button" data-complete-order="' + escapeHtml(order.id) + '">' + escapeHtml(text('markCollected')) + '</button>' : '';
     return '<article class="pickup-order-card"' + (swipeable ? ' data-swipe-order="' + escapeHtml(order.id) + '" tabindex="0" aria-label="' + escapeHtml(text('swipeHint')) + '"' : '') + '><div class="pickup-order-top"><strong>' + escapeHtml(text('order')) + ' #' + escapeHtml(order.order_number) + '</strong><span class="pickup-status">' + escapeHtml(status) + '</span></div>' +
       (isAdmin ? '<div class="pickup-order-meta">' + escapeHtml(order.customer_name) + ' · ' + escapeHtml(order.customer_phone) + '</div>' : '') +
+      (order.status === 'accepted' ? '<div class="pickup-order-meta pickup-accepted-instruction"><strong>' + escapeHtml(text('acceptedPickup')) + '</strong></div>' : '') +
       '<ul class="pickup-order-items">' + itemText + '</ul><div class="pickup-order-meta">' + escapeHtml(date) + ' · ' + escapeHtml(text('total')) + ': ' + money(Number(order.estimated_total || 0)) + '</div>' +
       (order.pickup_note ? '<div class="pickup-order-meta">' + escapeHtml(order.pickup_note) + '</div>' : '') + swipeHint + collectAction + '</article>';
   }
@@ -648,32 +638,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   }
 
   let pickupOrderRefreshTimer = null;
-  const ownerClearedClosedOrdersKey = 'agrijunction-owner-cleared-closed-orders-v1';
-  function filterOwnerOrdersAfterLocalClear(orders) {
-    let clearedAt = 0;
-    try { clearedAt = Number(localStorage.getItem(ownerClearedClosedOrdersKey)) || 0; } catch (_) {}
-    if (!clearedAt) return orders;
-    return orders.filter(function (order) {
-      const closed = order.status === 'collected' || order.status === 'cancelled';
-      return !closed || new Date(order.created_at).getTime() > clearedAt;
-    });
-  }
 
-  async function advanceReadyOrders(session) {
-    const cutoff = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?status=eq.accepted&accepted_at=lte.' + encodeURIComponent(cutoff);
-    const response = await fetch(url, {
-      method: 'PATCH',
-      headers: {
-        apikey: interestBackend.publishableKey,
-        Authorization: 'Bearer ' + session.access_token,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal'
-      },
-      body: JSON.stringify({ status: 'ready', updated_at: new Date().toISOString() })
-    });
-    if (!response.ok) throw new Error(text('loadFailed'));
-  }
 
   async function saveSwipedOrder(orderId, status) {
     const session = await restoreCustomerSession();
@@ -707,7 +672,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     try {
       const session = await restoreCustomerSession();
       if (!session || !(await isShopAdmin(session))) return;
-      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(orderId) + '&status=eq.ready', {
+      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/pickup_orders?id=eq.' + encodeURIComponent(orderId) + '&status=in.(accepted,ready)', {
         method: 'PATCH',
         headers: {
           apikey: interestBackend.publishableKey,
@@ -745,12 +710,11 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       if (profile && !document.querySelector('#pickupName').value) document.querySelector('#pickupName').value = profile.full_name || '';
       if (profile && !document.querySelector('#pickupPhone').value) document.querySelector('#pickupPhone').value = profile.phone || '';
       const admin = await isShopAdmin(session);
-      if (admin) await advanceReadyOrders(session);
       const orders = await fetchPickupOrders(session);
       ownerPanel.hidden = !admin;
       productsPanel.hidden = !admin;
       if (admin) {
-        showOrdersIn(document.querySelector('#shopPickupOrders'), filterOwnerOrdersAfterLocalClear(orders), true);
+        showOrdersIn(document.querySelector('#shopPickupOrders'), orders, true);
         await refreshShopCatalog();
         renderShopProducts();
         if (!pickupOrderRefreshTimer) pickupOrderRefreshTimer = window.setInterval(refreshPickupOrders, 60000);
@@ -768,7 +732,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   document.querySelector('#accountSignOut').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
   document.querySelector('#profileStatus').insertAdjacentHTML('afterend',
     '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><button type="button" class="shop-clear-orders" id="shopClearClosedOrders"></button><p class="account-status shop-clear-status" id="shopClearOrdersStatus" role="status" aria-live="polite"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
-    '<section class="pickup-account-section" id="shopProductsPanel" hidden><h3 id="shopProductsTitle"></h3><div class="pickup-order-list" id="shopProductList"></div><h4 id="shopAddProductTitle"></h4><form class="account-form" id="shopAddProductForm"><label class="account-field"><span id="shopNameLabel"></span><input id="shopNewName" maxlength="120" required></label><label class="account-field"><span id="shopHindiNameLabel"></span><input id="shopNewHindiName" maxlength="120"></label><label class="account-field"><span id="shopVariantLabel"></span><input id="shopNewVariant" maxlength="160" required></label><label class="account-field"><span id="shopHindiVariantLabel"></span><input id="shopNewHindiVariant" maxlength="160"></label><label class="account-field"><span id="shopCategoryLabel"></span><select id="shopNewCategory"><option>Seeds</option><option>Fertilizers</option><option>Equipment</option><option>Crop care</option><option>Other</option></select></label><label class="account-field"><span id="shopPriceLabel"></span><input id="shopNewPrice" type="number" min="0" step="0.01" required></label><label class="account-field"><span id="shopStockLabel"></span><select id="shopNewStock"><option value="available">Available</option><option value="out">Out of stock</option></select></label><button class="account-submit" id="shopAddProductButton" type="submit"></button><p class="account-status" id="shopProductStatus" role="status" aria-live="polite"></p></form></section>');
+    '<section class="pickup-account-section" id="shopProductsPanel" hidden><h3 id="shopProductsTitle"></h3><div class="pickup-order-list" id="shopProductList"></div><h4 id="shopAddProductTitle"></h4><form class="account-form" id="shopAddProductForm"><label class="account-field"><span id="shopNameLabel"></span><input id="shopNewName" maxlength="120" required></label><label class="account-field"><span id="shopHindiNameLabel"></span><input id="shopNewHindiName" maxlength="120"></label><label class="account-field"><span id="shopVariantLabel"></span><input id="shopNewVariant" maxlength="160" required></label><label class="account-field"><span id="shopPrimaryUnitLabel"></span><input id="shopNewPrimaryUnit" maxlength="40" placeholder="e.g. kg, litre, packet" required></label><label class="account-field"><span id="shopSecondaryUnitLabel"></span><input id="shopNewSecondaryUnit" maxlength="40" placeholder="e.g. bag, box (optional)"></label><label class="account-field"><span id="shopHindiVariantLabel"></span><input id="shopNewHindiVariant" maxlength="160"></label><label class="account-field"><span id="shopCategoryLabel"></span><select id="shopNewCategory"><option>Seeds</option><option>Fertilizers</option><option>Equipment</option><option>Crop care</option><option>Other</option></select></label><label class="account-field"><span id="shopPriceLabel"></span><input id="shopNewPrice" type="number" min="0" step="0.01" required></label><label class="account-field"><span id="shopStockLabel"></span><select id="shopNewStock"><option value="available">Available</option><option value="out">Out of stock</option></select></label><button class="account-submit" id="shopAddProductButton" type="submit"></button><p class="account-status" id="shopProductStatus" role="status" aria-live="polite"></p></form></section>');
 
   function renderShopProducts() {
     const list = document.querySelector('#shopProductList');
@@ -781,7 +745,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
 
   async function refreshShopCatalog() {
     try {
-      const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/shop_products?select=id,name,hi_name,variant,hi_variant,category,price,qty,icon,wash,interest_id,interest_cycle&active=eq.true&order=sort_order.asc,name.asc';
+      const url = interestBackend.url.replace(/\/$/, '') + '/rest/v1/shop_products?select=id,name,hi_name,variant,hi_variant,primary_unit,secondary_unit,category,price,qty,icon,wash,interest_id,interest_cycle&active=eq.true&order=sort_order.asc,name.asc';
       const response = await fetch(url, { headers: { apikey: interestBackend.publishableKey } });
       if (!response.ok) return false;
       const rows = await response.json();
@@ -793,6 +757,8 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
           hi: row.hi_name || row.name,
           variant: row.variant || '',
           hiVariant: row.hi_variant || row.variant || '',
+          primaryUnit: row.primary_unit || 'unit',
+          secondaryUnit: row.secondary_unit || '',
           category: row.category || 'Other',
           price: Number(row.price),
           qty: Number(row.qty),
@@ -899,6 +865,8 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
         hi_name: document.querySelector('#shopNewHindiName').value.trim() || name,
         variant: document.querySelector('#shopNewVariant').value.trim(),
         hi_variant: document.querySelector('#shopNewHindiVariant').value.trim() || document.querySelector('#shopNewVariant').value.trim(),
+        primary_unit: document.querySelector('#shopNewPrimaryUnit').value.trim(),
+        secondary_unit: document.querySelector('#shopNewSecondaryUnit').value.trim(),
         category: document.querySelector('#shopNewCategory').value,
         price: price,
         qty: inStock ? 1 : 0,
@@ -920,26 +888,33 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   });
 
   document.querySelector('#shopClearClosedOrders').addEventListener('click', async function () {
+    const button = this;
     const status = document.querySelector('#shopClearOrdersStatus');
     status.textContent = '';
     try {
       const session = await restoreCustomerSession();
       if (!session || !(await isShopAdmin(session))) return;
       if (!window.confirm(text('confirmClearClosedOrders'))) return;
-      // Hide closed orders only in this owner's browser. Keep shared database rows
-      // so customers can still retrieve their own order history with tracking tokens.
-      localStorage.setItem(ownerClearedClosedOrdersKey, String(Date.now()));
-      status.textContent = text('clearedClosedOrders');
+      button.disabled = true;
+      const response = await fetch(interestBackend.url.replace(/\/$/, '') + '/rest/v1/rpc/clear_completed_cancelled_pickup_orders', {
+        method: 'POST',
+        headers: {
+          apikey: interestBackend.publishableKey,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': 'application/json'
+        },
+        body: '{}'
+      });
+      let deleted = 0;
+      try { deleted = Number(await response.json()) || 0; } catch (_) {}
+      if (!response.ok) throw new Error(text('loadFailed'));
+      status.textContent = text('clearedClosedOrders').replace('{count}', String(deleted));
       await refreshPickupOrders();
     } catch (error) {
       status.textContent = error.message || text('loadFailed');
+    } finally {
+      button.disabled = false;
     }
-  });
-
-  document.querySelector('#customerClearOrders').addEventListener('click', function () {
-    if (!trackedOrders.length) return;
-    if (!window.confirm(text('confirmCustomerOrdersClear'))) return;
-    clearCustomerOrderHistory();
   });
 
   const shopPickupOrders = document.querySelector('#shopPickupOrders');
@@ -1006,6 +981,8 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     document.querySelector('#shopNameLabel').textContent = text('productName');
     document.querySelector('#shopHindiNameLabel').textContent = text('hindiName');
     document.querySelector('#shopVariantLabel').textContent = text('productVariant');
+    document.querySelector('#shopPrimaryUnitLabel').textContent = text('primaryUnit');
+    document.querySelector('#shopSecondaryUnitLabel').textContent = text('secondaryUnit');
     document.querySelector('#shopHindiVariantLabel').textContent = text('hindiVariant');
     document.querySelector('#shopCategoryLabel').textContent = text('productCategory');
     document.querySelector('#shopPriceLabel').textContent = text('productPrice');
@@ -1038,22 +1015,19 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     productsTitle: 'Manage products', addProduct: 'Add product', productName: 'Product name',
     hindiName: 'Hindi name (optional)', productVariant: 'Variant / pack size',
     hindiVariant: 'Hindi variant (optional)', productCategory: 'Category', productPrice: 'Price',
-    productStock: 'Stock status', productQty: 'Quantity', saveStock: 'Save stock',
+    productStock: 'Stock status', primaryUnit: 'Primary unit', secondaryUnit: 'Secondary unit (optional)', productQty: 'Quantity', saveStock: 'Save stock',
     available: 'Available', outOfStock: 'Out of stock',
     savePrice: 'Save price', markAvailable: 'Mark available', markOut: 'Mark out of stock',
     removeProduct: 'Remove', productAdded: 'Product added.', productSaved: 'Product updated.',
     productRemoved: 'Product removed.', productError: 'Could not update products. Try again.',
     confirmRemove: 'Remove this product from the shop?', noProducts: 'No products listed yet.',
-    shopIntro: 'Swipe left to cancel. Swipe right to accept; it will be ready in one hour.',
+    shopIntro: 'Swipe left to cancel. Swipe right to accept the order. Customers will pick up and pay at the shop.',
     swipeLeft: 'Swipe left to cancel', swipeRight: 'Swipe right to accept',
-    swipeHint: 'Swipe left to cancel, or right to accept. Accepted orders will be ready in one hour.',
-    accept: 'Accept', cancel: 'Cancel', acceptedReady: 'Accepted · ready at',
+    swipeHint: 'Swipe left to cancel, or right to accept the order.',
+    accept: 'Accept', cancel: 'Cancel', acceptedPickup: 'Pick up and pay at the shop',
     clearClosedOrders: 'Clear completed & cancelled orders',
-    confirmClearClosedOrders: 'Hide completed and cancelled orders from this shop-owner browser only? Customer order histories will remain available.',
-    clearedClosedOrders: 'Closed orders hidden from this shop-owner browser.',
-    customerClearOrders: 'Clear my previous orders',
-    confirmCustomerOrdersClear: 'Clear your saved order history from this browser? This will not delete shop records.',
-    customerOrdersCleared: 'Your saved order history has been cleared from this browser.'
+    confirmClearClosedOrders: 'Clear all completed and cancelled orders? Pending, accepted, and ready orders will stay.',
+    clearedClosedOrders: 'Cleared {count} orders.'
   });
   Object.assign(labels.hi, {
     productsTitle: '\u0909\u0924\u094d\u092a\u093e\u0926 \u0938\u0902\u092d\u093e\u0932\u0947\u0902',
@@ -1080,19 +1054,16 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
     productStock: '\u0938\u094d\u091f\u0949\u0915 \u0938\u094d\u0925\u093f\u0924\u093f'
   });
   Object.assign(labels.hi, {
-    shopIntro: 'बाएँ स्वाइप करें: रद्द करें। दाएँ स्वाइप करें: स्वीकार करें; एक घंटे में तैयार होगा।',
+    shopIntro: 'बाएँ स्वाइप करें: रद्द करें। दाएँ स्वाइप करें: ऑर्डर स्वीकार करें। ग्राहक दुकान से सामान लें और भुगतान दुकान पर करें।',
     swipeLeft: 'रद्द करने के लिए बाएँ स्वाइप करें',
     swipeRight: 'स्वीकार करने के लिए दाएँ स्वाइप करें',
-    swipeHint: 'रद्द करने के लिए बाएँ स्वाइप करें, या स्वीकार करने के लिए दाएँ स्वाइप करें। स्वीकार किया गया ऑर्डर एक घंटे में तैयार होगा।',
-    accept: 'स्वीकार', cancel: 'रद्द', acceptedReady: 'स्वीकार · तैयार होने का समय'
+    swipeHint: 'रद्द करने के लिए बाएँ स्वाइप करें, या ऑर्डर स्वीकार करने के लिए दाएँ स्वाइप करें।',
+    accept: 'स्वीकार', cancel: 'रद्द', acceptedPickup: 'दुकान से सामान लें और दुकान पर भुगतान करें'
   });
   Object.assign(labels.hi, {
     clearClosedOrders: 'लिए गए और रद्द ऑर्डर हटाएँ',
-    confirmClearClosedOrders: 'क्या केवल इस दुकान-मालिक ब्राउज़र से पूरे और रद्द ऑर्डर छिपाएँ? ग्राहकों का ऑर्डर इतिहास सुरक्षित रहेगा।',
-    clearedClosedOrders: 'इस दुकान-मालिक ब्राउज़र से पुराने बंद ऑर्डर छिपा दिए गए।',
-    customerClearOrders: 'मेरे पुराने ऑर्डर हटाएँ',
-    confirmCustomerOrdersClear: 'क्या इस ब्राउज़र से अपना पुराना ऑर्डर इतिहास हटाना चाहते हैं? दुकान के रिकॉर्ड नहीं हटेंगे।',
-    customerOrdersCleared: 'इस ब्राउज़र से आपका पुराना ऑर्डर इतिहास हटा दिया गया है।'
+    confirmClearClosedOrders: 'क्या सभी लिए गए और रद्द ऑर्डर हटाएँ? लंबित, स्वीकार और तैयार ऑर्डर बने रहेंगे।',
+    clearedClosedOrders: '{count} ऑर्डर हटाए गए।'
   });
   accountCopy.en.title = 'Shop owner access';
   accountCopy.en.intro = 'Enter the shop password to open owner tools.';
