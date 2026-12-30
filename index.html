@@ -23,9 +23,11 @@ html[data-theme="dark"]{color-scheme:dark;--ink:#e8f1e7;--muted:#b1c0b2;--green:
 /* Place one BETA badge after the complete Agrijunction brand name */
 .brand-name::after{content:"BETA";display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 6px;border-radius:6px;background:#d9ef76;color:#164b2b;font-size:9px;font-weight:850;letter-spacing:.5px;line-height:1.2;box-shadow:0 2px 6px #0002}
 
-.shop-order-actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.shop-download-orders,.shop-clear-orders{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.shop-download-orders{background:#246b3e;color:#fff}.shop-download-orders:hover{background:#164b2b}.shop-clear-orders{background:#f1e8d9;color:#76501b}.shop-order-actions button:disabled{opacity:.55;cursor:wait}
+.shop-order-actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.shop-download-orders,.shop-clear-orders{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.shop-download-orders{background:#246b3e;color:#fff;display:inline-flex;align-items:center;gap:9px}.shop-download-orders .download-icon{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.shop-download-orders:hover{background:#164b2b}.shop-clear-orders{background:#f1e8d9;color:#76501b}.shop-order-actions button:disabled{opacity:.55;cursor:wait}
 
 .shortcut-modal[hidden]{display:none!important}.shortcut-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#102b1dcc}.shortcut-modal-card{position:relative;width:min(410px,100%);padding:27px 23px 22px;border-radius:20px;background:#fff;color:#173522;text-align:center;box-shadow:0 24px 80px #0005}.shortcut-modal-close{position:absolute;right:12px;top:9px;border:0;background:transparent;color:#627365;font-size:27px;cursor:pointer}.shortcut-modal-icon{width:48px;height:48px;margin:0 auto 13px;border-radius:15px;display:grid;place-items:center;background:#edf5e9;color:#246b3e;font-size:27px;font-weight:700}.shortcut-modal-card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.5px}.shortcut-modal-card p{margin:0;color:#6d7f70;font-size:13px;line-height:1.5}.shortcut-modal-actions{display:flex;gap:9px;margin-top:21px}.shortcut-modal-actions button{flex:1;border:0;border-radius:10px;padding:12px 10px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.shortcut-modal-later{background:#edf1eb;color:#31513a}.shortcut-modal-confirm{background:#246b3e;color:#fff}
+/* Public storefront: owner controls live on the separate owner portal. */
+#shopOrdersPanel,#shopProductsPanel,#accountToggle,#accountModeToggle{display:none!important}
 </style>
 
 
@@ -761,7 +763,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   document.querySelector('#accountToggle').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
   document.querySelector('#accountSignOut').addEventListener('click', function () { window.setTimeout(refreshPickupOrders, 150); });
   document.querySelector('#profileStatus').insertAdjacentHTML('afterend',
-    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="shop-order-actions"><button type="button" class="shop-download-orders" id="shopDownloadClosedOrders"></button><button type="button" class="shop-clear-orders" id="shopClearClosedOrders"></button></div><p class="account-status shop-clear-status" id="shopClearOrdersStatus" role="status" aria-live="polite"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
+    '<section class="pickup-account-section" id="shopOrdersPanel" hidden><h3 id="shopOrdersTitle"></h3><p class="account-status" id="shopOrdersIntro"></p><div class="shop-order-actions"><button type="button" class="shop-download-orders" id="shopDownloadClosedOrders"><svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span></span></button><button type="button" class="shop-clear-orders" id="shopClearClosedOrders"></button></div><p class="account-status shop-clear-status" id="shopClearOrdersStatus" role="status" aria-live="polite"></p><div class="pickup-order-list" id="shopPickupOrders"></div></section>' +
     '<section class="pickup-account-section" id="shopProductsPanel" hidden><h3 id="shopProductsTitle"></h3><div class="pickup-order-list" id="shopProductList"></div><h4 id="shopAddProductTitle"></h4><form class="account-form" id="shopAddProductForm"><label class="account-field"><span id="shopNameLabel"></span><input id="shopNewName" maxlength="120" required></label><label class="account-field"><span id="shopHindiNameLabel"></span><input id="shopNewHindiName" maxlength="120"></label><label class="account-field"><span id="shopVariantLabel"></span><input id="shopNewVariant" maxlength="160" required></label><label class="account-field"><span id="shopPrimaryUnitLabel"></span><input id="shopNewPrimaryUnit" maxlength="40" placeholder="e.g. kg, litre, packet" required></label><label class="account-field"><span id="shopSecondaryUnitLabel"></span><input id="shopNewSecondaryUnit" maxlength="40" placeholder="e.g. bag, box (optional)"></label><label class="account-field"><span id="shopHindiVariantLabel"></span><input id="shopNewHindiVariant" maxlength="160"></label><label class="account-field"><span id="shopCategoryLabel"></span><select id="shopNewCategory"><option>Seeds</option><option>Fertilizers</option><option>Equipment</option><option>Crop care</option><option>Other</option></select></label><label class="account-field"><span id="shopPriceLabel"></span><input id="shopNewPrice" type="number" min="0" step="0.01" required></label><label class="account-field"><span id="shopStockLabel"></span><select id="shopNewStock"><option value="available">Available</option><option value="out">Out of stock</option></select></label><button class="account-submit" id="shopAddProductButton" type="submit"></button><p class="account-status" id="shopProductStatus" role="status" aria-live="polite"></p></form></section>');
 
   function renderShopProducts() {
@@ -927,7 +929,7 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   async function downloadClosedOrderReport() {
     const button = document.querySelector('#shopDownloadClosedOrders');
     const status = document.querySelector('#shopClearOrdersStatus');
-    const original = button.textContent;
+    const original = button.querySelector('span')?.textContent || button.textContent;
     button.disabled = true;
     status.textContent = '';
     try {
@@ -938,32 +940,41 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
       let orders = [];
       try { orders = await response.json(); } catch (_) {}
       if (!response.ok || !Array.isArray(orders)) throw new Error(text('loadFailed'));
-      if (!orders.length) {
-        status.textContent = text('noClosedOrdersToDownload');
-        return;
-      }
-      const headers = ['Order number','Customer name','Phone','Items','Total','Note','Status','Created at','Accepted at','Updated at'];
+      if (!orders.length) { status.textContent = text('noClosedOrdersToDownload'); return; }
+      const headers = ['Order ID','Order number','Customer name','Phone','Items','Total','Note','Status','Created at','Accepted at','Updated at'];
       const rows = orders.map(function (order) {
-        return [order.order_number, order.customer_name, order.customer_phone, order.items, order.estimated_total, order.pickup_note, order.status, order.created_at, order.accepted_at, order.updated_at];
+        return [order.id, order.order_number, order.customer_name, order.customer_phone, order.items, order.estimated_total, order.pickup_note, order.status, order.created_at, order.accepted_at, order.updated_at];
       });
-      const csv = '\uFEFF' + [headers, ...rows].map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const now = new Date();
-      const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
-      link.href = objectUrl;
-      link.download = date + '.csv';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(objectUrl);
+      const csvRows = rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+      // On supported browsers, let the owner select the master CSV once and append each new batch to it.
+      if (window.showSaveFilePicker) {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: 'Agrijunction-Sales-Records.csv',
+          types: [{ description: 'Excel-compatible CSV file', accept: { 'text/csv': ['.csv'] } }]
+        });
+        const file = await handle.getFile();
+        const writable = await handle.createWritable({ keepExistingData: true });
+        if (file.size === 0) await writable.write('\uFEFF' + headers.map(csvCell).join(',') + '\r\n');
+        else await writable.seek(file.size);
+        await writable.write(csvRows);
+        await writable.close();
+      } else {
+        // Browser fallback: retain a consistent filename; the browser may save a numbered copy.
+        const csv = '\uFEFF' + [headers, ...rows].map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = 'Agrijunction-Sales-Records.csv';
+        document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(objectUrl);
+      }
       status.textContent = text('downloadedClosedOrders').replace('{count}', String(orders.length));
     } catch (error) {
-      status.textContent = error.message || text('loadFailed');
+      if (error && error.name === 'AbortError') status.textContent = 'Download cancelled. No orders were changed.';
+      else status.textContent = error.message || text('loadFailed');
     } finally {
       button.disabled = false;
-      button.textContent = original;
+      const span = button.querySelector('span'); if (span) span.textContent = original;
     }
   }
 
@@ -1157,8 +1168,9 @@ updateAccountLabels();restoreCustomerSession().then(session=>{if(session)updateA
   document.querySelector('#accountModeToggle').hidden = true;
   document.querySelector('#accountModeToggle').style.display = 'none';
   document.querySelector('.brand').setAttribute('aria-label', 'Agrijunction home; click the name for shop owner access');
-  document.querySelector('.brand-name').style.cursor = 'pointer';
-  document.querySelector('.brand-name').setAttribute('title', 'Shop owner sign-in');
+  document.querySelector('.brand-name').style.cursor = 'default';
+  document.querySelector('.brand-name').onclick = null;
+  document.querySelector('.brand-name').removeAttribute('title');
   const shopOwnerLoginEmail = 'st208715@gmail.com';
   const ownerForgotPasswordButton = document.querySelector('#ownerForgotPassword');
   const recoveryOverlay = document.querySelector('#recoveryOverlay');
